@@ -26,9 +26,11 @@ with sync_playwright() as p:
         page.fill('#'+field,value)
         page.click('button.primary')
         assert expected in page.inner_text('#report')
+        saved_rows=page.input_value("#data")
         page.reload()
         page.wait_for_selector('#export')
         assert page.input_value('#'+field)==value
+        assert page.input_value('#data')==saved_rows
         with page.expect_download() as dl:
             page.click('#export')
         assert dl.value.path().stat().st_size>30

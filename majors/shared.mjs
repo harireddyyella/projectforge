@@ -13,7 +13,7 @@ export function download(name,rows){
 }
 export function setup(key,sample,compute,display){
   const f=$('inputs');
-  function fill(data){for(const [id,v] of Object.entries(data))$(id).value=v}
+  function fill(data){for(const field of f.elements)if(field.name&&Object.hasOwn(data,field.name))field.value=data[field.name]}
   const note=$('notice');
   function dirty(){
     note.textContent='Changes pending. Run the analysis to update the results.';
