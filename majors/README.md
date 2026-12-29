@@ -1,3 +1,7 @@
+# Engineering project guides
+
+[MotorLab](condition/README.md) · [WattWatch](energy/README.md) · [Slotwise](timetable/README.md)
+
 # ProjectForge · Final-year AI labs
 
 Start a static HTTP server from this folder with Python 3.9+ using `python3 -m http.server 8000 --bind 127.0.0.1`. Visit http://localhost:8000/pest/ or http://localhost:8000/sentiment/ for the included project. Camera access requires permission and HTTPS or localhost. Browser-only inference uses WebAssembly and a module worker. An internet connection is required to fetch Transformers.js from jsDelivr and the pretrained ONNX weights from Hugging Face. Allow several hundred MB of memory and download capacity. No API key is required.

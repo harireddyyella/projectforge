@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WattWatch · Campus electricity</title><link rel="stylesheet" href="../base.css"></head>
+<body style="--accent:#006c61;--soft:#e0f5ee"><header><a href="../../#majors">← ProjectForge</a><strong>WattWatch · Time series</strong></header>
+<main><h1>Campus electricity forecast</h1><p>Find unusual consumption, compare two forecasting methods and model a conservation target for the next week.</p>
+<div class="layout planner"><form id="inputs"><h2>Meter readings</h2>
+<label>Daily consumption<small>YYYY-MM-DD,kWh · 21–730 consecutive days</small><textarea id="data" name="data" rows="10" required></textarea></label>
+<label>Import daily readings without a header<input id="file" type="file" accept=".csv,.txt"></label>
+<div class="row"><label>₹ per kWh<input name="rate" id="rate" type="number" min="0" step="any" required></label>
+<label>Target cut (%)<input name="reduction" id="reduction" type="number" min="0" max="100" step="any" required></label></div>
+<label>Spike threshold above prior 7-day median (%)<input id="threshold" name="threshold" type="number" min="0.01" step="any" required></label>
+<button class="primary">Run forecast</button><button type="button" id="sample">Load sample</button><p role="status" id="notice"></p><p id="error" role="alert"></p></form>
+<section id="report" aria-label="Forecast"></section></div>
+<details><summary>Final-year assignment</summary><ol><li>Insert one spike in the sample and adjust the alert threshold. Compare alert counts.</li><li>Compare one-day-ahead absolute errors for a weekly pattern and a rolling mean. Model selection excludes the last seven observations.</li><li>Add an exponential smoothing baseline. Compare all methods on untouched data and discuss holidays.</li></ol><p>Tariff calculations assume a flat unit rate. The reduction is a scenario. Real campus bills can include demand charges and other fees.</p></details></main>
+<script type="module" src="app.mjs"></script></body></html>

@@ -1,8 +1,8 @@
 # ProjectForge · Fourth-year major projects
 
-[Live AI projects](https://harireddyyella.github.io/projectforge/#majors) · [Applications, model references and evaluation assignments](majors/README.md)
+[Live major projects](https://harireddyyella.github.io/projectforge/#majors) · [Applications, model references and evaluation assignments](majors/README.md)
 
-The long-term target is 2,000 distinct live major projects. The existing 111 programs and quizzes are separate learning resources. The current AI batch includes camera-based candidate matching and English sentiment classification. Both use pretrained models.
+The long-term target is 2,000 distinct live major projects. The existing 111 programs and quizzes are separate learning resources. The [catalog](majors/catalog.json) lists the published projects. MotorLab, Slotwise and WattWatch use local datasets. FieldLens and ReviewLab use pretrained models.
 
 ## B.Tech practice
 

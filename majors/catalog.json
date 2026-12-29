@@ -1,0 +1,7 @@
+[
+  ["condition","MotorLab","Industrial machine learning","Train a motor condition classifier, check errors on unseen machines and inspect the nearest readings.","K-nearest neighbours"],
+  ["energy","WattWatch","Energy analytics","Find unusual consumption and compare next-week electricity forecasts using daily meter readings.","Time-series forecasting"],
+  ["timetable","Slotwise","Operations research","Schedule college classes across rooms and faculty, then export individual timetables.","Constraint solving"],
+  ["pest","FieldLens","Computer vision","Compare possible insect matches from a close-up photo, label observations and export evaluation data.","CLIP ViT-B/32"],
+  ["sentiment","ReviewLab","Deep learning · NLP","Analyse English reviews, compare model predictions with reference labels and inspect the confusion matrix.","DistilBERT · SST-2"]
+]

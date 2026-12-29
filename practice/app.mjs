@@ -126,6 +126,12 @@ app.addEventListener('submit',e=>{
   persist();render();$('answer')?.querySelector('button')?.focus({preventScroll:true});
 });
 function go(name){if(location.hash==='#'+name)render();else location.hash=name}
+let projects=[];
+try{
+  const response=await fetch('./majors/catalog.json?v=5');
+  if(!response.ok)throw Error();
+  projects=await response.json();
+}catch{$('warning').textContent='Project catalog unavailable. Reload when connected.'}
 let observer;
 function render(){
   const page=location.hash.slice(1)||'majors';
@@ -143,10 +149,6 @@ window.addEventListener('pageshow',e=>{if(e.persisted)render()});
 render();
 
 function majors(){
-  const projects=[
-    ['pest','FieldLens','Computer vision','Use a camera or upload a close-up photo. Compare possible pest matches, label observations and export evaluation data.','CLIP ViT-B/32'],
-    ['sentiment','ReviewLab','Deep learning · NLP','Analyse English reviews, compare predictions with verified labels and inspect the confusion matrix to find errors.','DistilBERT · SST-2']
-  ];
-  return '<div class="section" style="margin-top:0"><h1>Final-year AI projects</h1><p>Run the application, download the source and evaluate the model with your own data.</p></div><div class="major-grid">'+projects.map(([slug,name,domain,description,model],i)=>
-    '<article class="panel"><div class="cover c'+i+'"><span>'+domain+'</span><strong>'+name+'</strong><span>'+model+'</span></div><p>'+description+'</p><div class="actions"><a class="btn primary" href="majors/'+slug+'/">Launch app ↗</a><a class="btn" href="majors/'+slug+'.zip" download>Source ZIP ↓</a></div></article>').join('')+'</div><div class="section"><h2>Student resources</h2><p>First use downloads pretrained models. Use Wi-Fi and a modern browser. Saved work stays on this device.</p></div><div class="actions"><a class="btn" href="#lab">Campus Help Desk lab →</a><a class="btn" href="#practice">Subject practice →</a><a class="btn" href="https://github.com/harireddyyella/projectforge/tree/main/majors">Project documentation ↗</a></div>';
+  return '<div class="section" style="margin-top:0"><h1>Final-year projects</h1><p>'+projects.length+' live applications · Run a project, download the source and try the assignment.</p></div><div class="major-grid">'+projects.map(([slug,name,domain,description,model],i)=>
+    '<article class="panel"><div class="cover c'+(i%5)+'"><span>'+domain+'</span><strong>'+name+'</strong><span>'+model+'</span></div><p>'+description+'</p><div class="actions"><a class="btn primary" href="majors/'+slug+'/">Launch app ↗</a><a class="btn" href="majors/'+slug+'.zip" download>Source ZIP ↓</a></div></article>').join('')+'</div><div class="section"><h2>Student resources</h2><p>FieldLens and ReviewLab download pretrained models on first use. Use Wi-Fi and a modern browser. Saved work stays on this device.</p></div><div class="actions"><a class="btn" href="#lab">Campus Help Desk lab →</a><a class="btn" href="#practice">Subject practice →</a><a class="btn" href="https://github.com/harireddyyella/projectforge/tree/main/majors">Project documentation ↗</a></div>';
 }

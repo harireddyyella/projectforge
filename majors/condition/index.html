@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MotorLab · Machine learning</title><link rel="stylesheet" href="../base.css"></head>
+<body style="--accent:#90421a;--soft:#fff0df"><header><a href="../../#majors">← ProjectForge</a><strong>MotorLab · Supervised learning</strong></header>
+<main><h1>Motor condition classifier</h1><p>Train a nearest-neighbour model from labelled sensor readings and evaluate it on separate machines. Use this simulation for coursework only.</p>
+<div class="layout planner"><form id="inputs"><h2>Training and test records</h2>
+<label>Labelled observations<small>Machine ID, train or test, label, vibration (mm/s), temperature (°C), current (A)</small><textarea id="data" name="data" rows="9" required></textarea></label>
+<p class="note">Use Normal, Imbalance and Overload in both splits. Keep all readings from a machine in the same split.</p>
+<label>Import simple CSV without a header<input id="file" type="file" accept=".csv,.txt"></label>
+<label>Neighbours (k)<input type="number" min="1" max="25" id="k" name="k" required></label>
+<label>New reading · mm/s, °C, A<input required id="query" name="query"></label>
+<button class="primary">Train and classify</button><button type="button" id="sample">Load sample</button>
+<p role="status" id="notice"></p><p role="alert" id="error"></p></form>
+<section id="report" aria-label="Classification results"></section></div>
+<details><summary>Final-year assignment</summary><ol><li>Follow the training and test records of the fictional motors. Why must a machine stay in a single split?</li><li>Try a different k using a separate validation machine. Keep a final group untouched until selection is complete.</li><li>Compare standardised Euclidean distance with Manhattan distance. Report macro F1 and inspect misclassified readings.</li></ol><p>This exercise estimates a class from nearby training observations. It cannot establish physical faults, predict time to failure or guide equipment operation.</p></details></main>
+<script type="module" src="app.mjs"></script></body></html>

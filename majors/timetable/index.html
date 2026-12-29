@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Slotwise · Campus scheduling</title><link rel="stylesheet" href="../base.css"></head>
+<body style="--accent:#1557a1;--soft:#e7f2ff"><header><a href="../../#majors">← ProjectForge</a><strong>Slotwise · Constraint programming</strong></header>
+<main><h1>Campus timetable planner</h1><p>Allocate classes to rooms and periods without double-booking a teacher, room or student group.</p>
+<div class="layout planner"><form id="inputs"><h2>Weekly constraints</h2>
+<div class="row"><label>Days per week<input id="days" name="days" type="number" min="1" max="6" required></label><label>Periods per day<input id="periods" name="periods" type="number" min="1" max="10" required></label></div>
+<label>Rooms<small>Name, seats, blocked slots separated by spaces or none</small><textarea id="rooms" name="rooms" rows="3" required></textarea></label>
+<label>Meetings<small>Course, teacher, group, class size, fixed slot or any</small><textarea id="data" name="classes" rows="8" required></textarea></label>
+<p class="note">Each row occupies one period. Slot 1 is Monday period 1. Count across all periods of a day before moving to the next day.</p>
+<label>Import meeting rows without a header<input id="file" type="file" accept=".csv,.txt"></label>
+<button class="primary">Build schedule</button><button type="button" id="sample">Load sample</button>
+<p role="status" id="notice"></p><p id="error" role="alert"></p></form>
+<section id="report" aria-label="Schedule"></section></div>
+<details><summary>Final-year assignment</summary><ol><li>Force two classes with the same teacher into slot 1. Explain why adding a room cannot resolve this.</li><li>Restore the sample, remove fixed slots and compare the number of candidates examined.</li><li>Add a preference for shorter gaps, then measure how this affects room use and runtime on a separate dataset.</li></ol><p>Up to 60 meetings and 20 rooms. The solver finds a feasible assignment within a search budget. It does not optimise faculty workload.</p></details></main>
+<script type="module" src="app.mjs"></script></body></html>
