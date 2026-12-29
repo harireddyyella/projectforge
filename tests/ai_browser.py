@@ -8,7 +8,7 @@ http = ThreadingHTTPServer(('127.0.0.1', 0),SimpleHTTPRequestHandler)
 Thread(target=http.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{http.server_port}/site/majors/'
 with sync_playwright() as pw:
-    browser=pw.chromium.launch()
+    browser=pw.chromium.launch(channel='chrome',args=['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'])
     page=browser.new_page()
     page.on('pageerror',lambda error:print(str(error),flush=True))
     page.on('console',lambda message:print(message.text[:200],flush=True))
@@ -33,7 +33,12 @@ with sync_playwright() as pw:
     page.set_content('<body style="background:#387642"><h1>Sample frame</h1></body>')
     frame=page.screenshot()
     page.goto(base+'pest/')
+    page.click('#camera')
+    page.click('#capture')
+    page.wait_for_selector('#preview')
+    assert not page.is_visible('#video')
     page.set_input_files('#file',{'name':'sample.png','mimeType':'image/png','buffer':frame})
+    page.wait_for_function("document.querySelector('#preview').width > 0")
     infer()
     assert page.locator('.bar').count()==5
     page.click('#save')
