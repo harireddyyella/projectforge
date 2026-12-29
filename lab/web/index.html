@@ -1,0 +1,15 @@
+<!doctype html><html lang="en" data-store="browser"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Help Desk · ProjectForge</title><link rel="stylesheet" href="desk.css"></head>
+<body><header><div class="bar"><a id="home" href="../../">← ProjectForge</a>
+<strong>Campus Help Desk</strong><button id="guide">Practice guide</button></div></header>
+<main>
+<div class="top"><div><h1>Service tickets</h1><p id="mode"></p></div><button class="primary" id="new">＋ New ticket</button></div>
+<div id="error" role="alert"></div>
+<section id="stats" aria-label="Filter tickets by status"></section>
+<div class="tools"><input type="search" id="query" aria-label="Search tickets" placeholder="Search by title, team or ticket ID">
+<select aria-label="Category" id="category"><option value="">All categories</option></select>
+<button id="refresh">Refresh</button><button id="export">Export CSV</button></div>
+<section id="list" aria-label="Tickets"></section><p class="note">Training workspace · Use fictional data. Everyone using this workspace can perform both student and staff actions.</p>
+</main><dialog id="modal" aria-labelledby="title"><button id="close" aria-label="Close">×</button><div id="body"></div></dialog>
+<script type="module" src="desk.mjs"></script></body></html>

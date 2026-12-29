@@ -21,11 +21,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/projects.test.mjs
+      - run: node --test tests/*.test.mjs
+      - run: python3 -B -m unittest discover -s lab -v
       - uses: actions/configure-pages@v5
-      - run: |
-          mkdir site
-          cp -R index.html catalog.json assets projects site/
+      - run: python3 package_site.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
