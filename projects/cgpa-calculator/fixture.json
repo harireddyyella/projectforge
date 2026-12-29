@@ -1,0 +1,7 @@
+{
+  "input": "20,8.5\n22,7.8\n21,9",
+  "expected": {
+    "totalCredits": 63,
+    "cgpa": 8.42
+  }
+}

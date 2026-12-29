@@ -1,0 +1,6 @@
+{
+  "input": "1.4.9,minor",
+  "expected": {
+    "version": "1.5.0"
+  }
+}

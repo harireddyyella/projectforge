@@ -1,0 +1,9 @@
+{
+  "input": "id,score\n1,80\n2,\n1,80",
+  "expected": {
+    "rows": 3,
+    "missingCells": 1,
+    "wrongWidthRows": 0,
+    "duplicateRows": 1
+  }
+}

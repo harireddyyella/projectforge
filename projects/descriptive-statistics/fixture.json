@@ -1,0 +1,10 @@
+{
+  "input": "2,4,4,6,9",
+  "expected": {
+    "mean": 5,
+    "median": 4,
+    "min": 2,
+    "max": 9,
+    "stdDev": 2.37
+  }
+}

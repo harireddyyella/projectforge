@@ -1,0 +1,11 @@
+{
+  "input": "Mon,DBMS,09:00,10:00\nMon,OS,09:30,10:30",
+  "expected": {
+    "clashes": [
+      [
+        "DBMS",
+        "OS"
+      ]
+    ]
+  }
+}

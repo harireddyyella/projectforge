@@ -1,0 +1,12 @@
+{
+  "input": "Python and Docker projects\nPython,Docker,Kubernetes",
+  "expected": {
+    "present": [
+      "python",
+      "docker"
+    ],
+    "missing": [
+      "kubernetes"
+    ]
+  }
+}

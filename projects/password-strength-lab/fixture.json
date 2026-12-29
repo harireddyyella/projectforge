@@ -1,0 +1,14 @@
+{
+  "input": "Learn_2027!",
+  "expected": {
+    "checks": {
+      "length": false,
+      "upper": true,
+      "lower": true,
+      "digit": true,
+      "symbol": true
+    },
+    "score": 4,
+    "advice": "Prefer long, unique, randomly generated passwords."
+  }
+}

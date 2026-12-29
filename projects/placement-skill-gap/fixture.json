@@ -1,0 +1,14 @@
+{
+  "input": "Python,Git\nPython,Git,Docker,SQL",
+  "expected": {
+    "matched": [
+      "python",
+      "git"
+    ],
+    "missing": [
+      "docker",
+      "sql"
+    ],
+    "coverage": 50
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "input": "3,9\n4,8\n2,10",
+  "expected": {
+    "credits": 9,
+    "sgpa": 8.78
+  }
+}

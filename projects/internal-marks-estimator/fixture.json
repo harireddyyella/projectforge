@@ -1,0 +1,7 @@
+{
+  "input": "18,25,35",
+  "expected": {
+    "required": 17,
+    "possible": true
+  }
+}

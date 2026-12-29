@@ -1,0 +1,6 @@
+{
+  "input": "data science python\npython data engineering",
+  "expected": {
+    "similarity": 50
+  }
+}

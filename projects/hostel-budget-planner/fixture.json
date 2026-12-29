@@ -1,0 +1,7 @@
+{
+  "input": "8000\nHostel,4000\nFood,2500\nTravel,500",
+  "expected": {
+    "spent": 7000,
+    "remaining": 1000
+  }
+}

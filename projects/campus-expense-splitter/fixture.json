@@ -1,0 +1,20 @@
+{
+  "input": "Ravi,600\nAnu,300\nHari,0",
+  "expected": {
+    "share": 300,
+    "balances": [
+      {
+        "name": "Ravi",
+        "balance": 300
+      },
+      {
+        "name": "Anu",
+        "balance": 0
+      },
+      {
+        "name": "Hari",
+        "balance": -300
+      }
+    ]
+  }
+}

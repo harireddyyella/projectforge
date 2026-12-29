@@ -1,0 +1,14 @@
+{
+  "input": "S01,DBMS,T1\nS02,DBMS,T1\nS03,DBMS,T2",
+  "expected": [
+    {
+      "session": "DBMS",
+      "token": "T1",
+      "students": [
+        "S01",
+        "S02"
+      ],
+      "status": "Review required"
+    }
+  ]
+}

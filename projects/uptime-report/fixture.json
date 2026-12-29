@@ -1,0 +1,7 @@
+{
+  "input": "up,up,down,down,up",
+  "expected": {
+    "uptime": 60,
+    "longestDownStreak": 2
+  }
+}

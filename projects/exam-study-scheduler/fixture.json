@@ -1,0 +1,13 @@
+{
+  "input": "10\nDBMS,3\nOS,2",
+  "expected": [
+    {
+      "subject": "DBMS",
+      "hours": 6
+    },
+    {
+      "subject": "OS",
+      "hours": 4
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input": "DBMS Lab,2027-01-10\nPython,2027-01-03",
+  "expected": [
+    {
+      "task": "Python",
+      "date": "2027-01-03"
+    },
+    {
+      "task": "DBMS Lab",
+      "date": "2027-01-10"
+    }
+  ]
+}

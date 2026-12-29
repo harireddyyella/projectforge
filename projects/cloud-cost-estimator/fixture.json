@@ -1,0 +1,7 @@
+{
+  "input": "2,0.05,720",
+  "expected": {
+    "instanceHours": 1440,
+    "estimatedCost": 72
+  }
+}

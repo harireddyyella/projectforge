@@ -1,0 +1,8 @@
+{
+  "input": "5\n1,2\n2,4\n3,6",
+  "expected": {
+    "slope": 2,
+    "intercept": 0,
+    "prediction": 10
+  }
+}
