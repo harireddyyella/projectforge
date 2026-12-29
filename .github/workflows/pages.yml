@@ -37,3 +37,19 @@ jobs:
         id: deployment
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
+  verify-public-site:
+    needs: deploy
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install playwright==1.51.0
+      - name: Exercise public apps and source downloads in Chrome
+        run: |
+          for attempt in 1 2 3; do
+            python3 tests/engineering_browser.py https://harireddyyella.github.io/projectforge/ && exit 0
+            if [ "$attempt" -lt 3 ]; then sleep 15; fi
+          done
+          exit 1

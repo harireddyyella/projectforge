@@ -14,7 +14,7 @@ else:
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome')
     page=browser.new_page()
-    page.goto(base+'?catalog=5#majors')
+    page.goto(base+'?catalog=7#majors')
     page.wait_for_selector('.major-grid article')
     assert page.locator('.major-grid article').count()>=6
     page.click('main a[href="#collection"]')
@@ -60,7 +60,7 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.set_viewport_size({'width':1300,'height':850})
-        page.goto(base+'?catalog=5#majors')
+        page.goto(base+'?catalog=7#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:
