@@ -16,10 +16,10 @@ with sync_playwright() as p:
     page=browser.new_page()
     page.goto(base+'?catalog=5#majors')
     page.wait_for_selector('.major-grid article')
-    assert page.locator('.major-grid article').count()>=5
+    assert page.locator('.major-grid article').count()>=6
     page.click('main a[href="#collection"]')
     page.wait_for_selector('.references article')
-    assert page.locator('.references a').evaluate_all("els=>els.map(e=>e.href)") == ["https://github.com/gaganmanku96/Finding-missing-person-using-AI","https://github.com/amberkakkar01/Health-Care-Chatbot","https://github.com/SamirPaulb/real-time-voice-translator","https://github.com/Vatshayan/Fake-News-Detection-Project","https://github.com/Vatshayan/Face-recognition-Attendance-System-Project","https://github.com/Vatshayan/Final-Year-Disease-Prediction-Project"]
+    assert page.locator('.references a[target=_blank]').evaluate_all("els=>els.map(e=>e.href)") == ["https://github.com/gaganmanku96/Finding-missing-person-using-AI","https://github.com/amberkakkar01/Health-Care-Chatbot","https://github.com/SamirPaulb/real-time-voice-translator","https://github.com/Vatshayan/Fake-News-Detection-Project","https://github.com/Vatshayan/Face-recognition-Attendance-System-Project","https://github.com/Vatshayan/Final-Year-Disease-Prediction-Project"]
     page.set_viewport_size({'width':390,'height':844})
     for summary in page.locator('.references summary').all():
         summary.click()
@@ -29,11 +29,18 @@ with sync_playwright() as p:
     page.wait_for_selector('.major-grid article')
     page.set_viewport_size({'width':1280,'height':800})
     for slug,field,value,expected in [
+        ('news','query','quasar nebula','No matching words'),
         ('condition','query','2.6,76,9.2','Overload'),
         ('timetable','days','4','Thu'),
         ('energy','rate','0','₹0')]:
         page.goto(base+'majors/'+slug+'/')
         page.wait_for_selector('#export')
+        if slug=='news':
+            page.select_option('#filter','wrong')
+            assert page.locator('#history .entry').count()==2
+            page.select_option('#filter','review')
+            assert page.locator('#history .entry').count()==1
+            page.select_option('[name=features]','pairs')
         page.fill('#'+field,value)
         page.click('button.primary')
         assert expected in page.inner_text('#report')

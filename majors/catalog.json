@@ -1,4 +1,5 @@
 [
+  ["news","NewsLens","Natural language processing","Train a headline classifier, inspect word contributions and evaluate errors on a held-out dataset.","Multinomial Naive Bayes"],
   ["condition","MotorLab","Industrial machine learning","Train a motor condition classifier, check errors on unseen machines and inspect the nearest readings.","K-nearest neighbours"],
   ["energy","WattWatch","Energy analytics","Find unusual consumption and compare next-week electricity forecasts using daily meter readings.","Time-series forecasting"],
   ["timetable","Slotwise","Operations research","Schedule college classes across rooms and faculty, then export individual timetables.","Constraint solving"],

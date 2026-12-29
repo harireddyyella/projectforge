@@ -128,7 +128,7 @@ app.addEventListener('submit',e=>{
 function go(name){if(location.hash==='#'+name)render();else location.hash=name}
 let projects=[];
 try{
-  const response=await fetch('./majors/catalog.json?v=5');
+  const response=await fetch('./majors/catalog.json?v=7');
   if(!response.ok)throw Error();
   projects=await response.json();
 }catch{$('warning').textContent='Project catalog unavailable. Reload when connected.'}
@@ -212,6 +212,6 @@ function collection(){
       <div class="cover c${i%5}"><span>${topic}</span><strong>${title}</strong><span>GitHub · @${repo.split('/')[0]}</span></div>
       <p>${desc}</p>
       <details><summary>Student exercise</summary><p>${task}</p></details>
-      <div class="actions"><a class="btn primary" aria-label="Open ${title} on GitHub" href="https://github.com/${repo}" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a><small>${terms}</small></div>
+      <div class="actions">${title==='NewsLens'?'<a class="btn primary" href="majors/news/">Run independent lab ↗</a>':''}<a class="btn primary" aria-label="Open ${title} on GitHub" href="https://github.com/${repo}" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a><small>${terms}</small></div>
     </article>`).join('')}</div>`;
 }
