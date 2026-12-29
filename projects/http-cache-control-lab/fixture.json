@@ -1,0 +1,8 @@
+{
+  "input": "45,60",
+  "expected": {
+    "fresh": true,
+    "remaining": 15,
+    "revalidate": false
+  }
+}

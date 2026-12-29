@@ -1,0 +1,7 @@
+{
+  "input": "160,93",
+  "expected": {
+    "remaining": 67,
+    "completion": 58.13
+  }
+}

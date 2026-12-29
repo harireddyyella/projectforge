@@ -1,0 +1,11 @@
+{
+  "input": "{\"balances\":{\"A\":100,\"B\":20},\"transfers\":[[\"A\",\"B\",40],[\"A\",\"B\",80]]}",
+  "expected": {
+    "balances": {
+      "A": 60,
+      "B": 60
+    },
+    "committed": 1,
+    "rejected": 1
+  }
+}

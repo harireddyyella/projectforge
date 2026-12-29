@@ -1,0 +1,8 @@
+{
+  "input": "18,5,2,2,0.5",
+  "expected": {
+    "score": 33.5,
+    "maximum": 50,
+    "accuracy": 78.26
+  }
+}

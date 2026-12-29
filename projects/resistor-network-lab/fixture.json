@@ -1,0 +1,6 @@
+{
+  "input": "parallel\n100,200,300",
+  "expected": {
+    "ohms": 54.55
+  }
+}

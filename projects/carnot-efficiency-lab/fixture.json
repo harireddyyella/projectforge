@@ -1,0 +1,6 @@
+{
+  "input": "600,300",
+  "expected": {
+    "maxEfficiencyPercent": 50
+  }
+}

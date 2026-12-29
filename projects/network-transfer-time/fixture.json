@@ -1,0 +1,6 @@
+{
+  "input": "100,20",
+  "expected": {
+    "seconds": 40
+  }
+}

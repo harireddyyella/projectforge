@@ -1,0 +1,7 @@
+{
+  "input": "1.5,30",
+  "expected": {
+    "gradePercent": 5,
+    "angleDeg": 2.86
+  }
+}

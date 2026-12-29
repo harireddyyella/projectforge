@@ -1,0 +1,20 @@
+{
+  "input": "A,B\nAPI,5\nUI,4\nTests,3",
+  "expected": [
+    {
+      "name": "A",
+      "hours": 5,
+      "tasks": [
+        "API"
+      ]
+    },
+    {
+      "name": "B",
+      "hours": 7,
+      "tasks": [
+        "UI",
+        "Tests"
+      ]
+    }
+  ]
+}

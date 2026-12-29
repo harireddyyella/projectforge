@@ -1,0 +1,17 @@
+{
+  "input": "A,10\nB,5\nA,20",
+  "expected": [
+    {
+      "category": "A",
+      "count": 2,
+      "sum": 30,
+      "mean": 15
+    },
+    {
+      "category": "B",
+      "count": 1,
+      "sum": 5,
+      "mean": 5
+    }
+  ]
+}

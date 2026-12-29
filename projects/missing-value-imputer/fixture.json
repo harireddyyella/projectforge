@@ -1,0 +1,13 @@
+{
+  "input": "[2,null,4,6,null]",
+  "expected": {
+    "mean": 4,
+    "values": [
+      2,
+      4,
+      4,
+      6,
+      4
+    ]
+  }
+}

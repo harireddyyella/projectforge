@@ -1,0 +1,8 @@
+{
+  "input": "1000,25",
+  "expected": {
+    "periodMs": 1,
+    "onMs": 0.25,
+    "offMs": 0.75
+  }
+}

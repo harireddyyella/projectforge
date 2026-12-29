@@ -1,0 +1,7 @@
+{
+  "input": "Build,80\nTest,120\nPublish,25",
+  "expected": {
+    "totalSeconds": 225,
+    "bottleneck": "Test"
+  }
+}

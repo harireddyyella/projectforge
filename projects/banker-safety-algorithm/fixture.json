@@ -1,0 +1,10 @@
+{
+  "input": "{\"available\":[1],\"allocation\":[[1],[1]],\"max\":[[2],[3]]}",
+  "expected": {
+    "safe": true,
+    "order": [
+      0,
+      1
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "input": "API,2,30\nDB,1,10\nUI,2,50",
+  "expected": [
+    {
+      "service": "DB",
+      "severity": 1,
+      "minutes": 10
+    },
+    {
+      "service": "UI",
+      "severity": 2,
+      "minutes": 50
+    },
+    {
+      "service": "API",
+      "severity": 2,
+      "minutes": 30
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "input": "230,1000,100",
+  "expected": {
+    "secondaryVolts": 23,
+    "turnsRatio": 0.1
+  }
+}

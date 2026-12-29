@@ -1,0 +1,6 @@
+{
+  "input": "10,20,250",
+  "expected": {
+    "checksum": 24
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "input": "120,25,0.8",
+  "expected": {
+    "estimatedLitres": 2400
+  }
+}

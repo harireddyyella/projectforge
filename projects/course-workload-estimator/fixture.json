@@ -1,0 +1,8 @@
+{
+  "input": "25\nDBMS,4,2\nOS,4,3\nMath,5,0",
+  "expected": {
+    "hours": 18,
+    "remaining": 7,
+    "overloaded": false
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "input": "8.1,0,7.5,1",
+  "expected": {
+    "meetsCGPA": true,
+    "meetsBacklogs": true,
+    "eligible": true
+  }
+}

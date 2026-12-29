@@ -1,0 +1,6 @@
+{
+  "input": "1,2\n2,4\n3,6",
+  "expected": {
+    "correlation": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "input": "A,B\nA,C\nB,D\nC,D",
+  "expected": {
+    "cycle": false,
+    "order": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  }
+}

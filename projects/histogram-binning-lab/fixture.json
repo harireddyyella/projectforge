@@ -1,0 +1,25 @@
+{
+  "input": "10\n1,9,10,11,22,-1",
+  "expected": [
+    {
+      "start": -10,
+      "end": 0,
+      "count": 1
+    },
+    {
+      "start": 0,
+      "end": 10,
+      "count": 2
+    },
+    {
+      "start": 10,
+      "end": 20,
+      "count": 2
+    },
+    {
+      "start": 20,
+      "end": 30,
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "input": "8,16,0.5,2",
+  "expected": {
+    "cpuCapacity": 16,
+    "memoryCapacity": 8,
+    "containers": 8
+  }
+}

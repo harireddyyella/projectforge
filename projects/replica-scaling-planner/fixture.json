@@ -1,0 +1,6 @@
+{
+  "input": "4,80,50",
+  "expected": {
+    "desiredReplicas": 7
+  }
+}

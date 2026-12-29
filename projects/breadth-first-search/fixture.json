@@ -1,0 +1,9 @@
+{
+  "input": "A\nA,B\nA,C\nB,D\nC,D",
+  "expected": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ]
+}

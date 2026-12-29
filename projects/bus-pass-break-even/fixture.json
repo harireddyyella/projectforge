@@ -1,0 +1,9 @@
+{
+  "input": "1200,30,50",
+  "expected": {
+    "payPerRide": 1500,
+    "passCost": 1200,
+    "breakEvenRides": 40,
+    "passSavings": 300
+  }
+}

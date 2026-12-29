@@ -1,0 +1,8 @@
+{
+  "input": "40,12,6,2",
+  "expected": {
+    "shortlistRate": 30,
+    "interviewRate": 50,
+    "offerRate": 5
+  }
+}

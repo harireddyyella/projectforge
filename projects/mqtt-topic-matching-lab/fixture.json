@@ -1,0 +1,6 @@
+{
+  "input": "lab/+/temp\nlab/room1/temp",
+  "expected": {
+    "matches": true
+  }
+}

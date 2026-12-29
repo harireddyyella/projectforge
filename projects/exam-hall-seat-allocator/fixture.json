@@ -1,0 +1,40 @@
+{
+  "input": "3\nS01,S02,S03,S04,S05,S06,S07",
+  "expected": [
+    {
+      "student": "S01",
+      "room": 1,
+      "seat": 1
+    },
+    {
+      "student": "S02",
+      "room": 1,
+      "seat": 2
+    },
+    {
+      "student": "S03",
+      "room": 1,
+      "seat": 3
+    },
+    {
+      "student": "S04",
+      "room": 2,
+      "seat": 1
+    },
+    {
+      "student": "S05",
+      "room": 2,
+      "seat": 2
+    },
+    {
+      "student": "S06",
+      "room": 2,
+      "seat": 3
+    },
+    {
+      "student": "S07",
+      "room": 3,
+      "seat": 1
+    }
+  ]
+}

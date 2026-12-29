@@ -1,0 +1,7 @@
+{
+  "input": "10,5,2.5",
+  "expected": {
+    "code": 512,
+    "stepVolts": 0.00489
+  }
+}

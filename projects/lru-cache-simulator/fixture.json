@@ -1,0 +1,11 @@
+{
+  "input": "2\nA,B,A,C,B",
+  "expected": {
+    "hits": 1,
+    "misses": 4,
+    "cache": [
+      "C",
+      "B"
+    ]
+  }
+}

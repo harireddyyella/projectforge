@@ -1,0 +1,6 @@
+{
+  "input": "([{}])",
+  "expected": {
+    "balanced": true
+  }
+}

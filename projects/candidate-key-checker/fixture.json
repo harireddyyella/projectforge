@@ -1,0 +1,7 @@
+{
+  "input": "{\"columns\":[\"id\"],\"rows\":[{\"id\":1},{\"id\":2},{\"id\":1}]}",
+  "expected": {
+    "unique": false,
+    "duplicates": 1
+  }
+}

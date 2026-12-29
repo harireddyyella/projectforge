@@ -1,0 +1,35 @@
+{
+  "input": "AI learns from data and AI uses data",
+  "expected": [
+    {
+      "term": "ai",
+      "count": 2,
+      "frequency": 0.25
+    },
+    {
+      "term": "data",
+      "count": 2,
+      "frequency": 0.25
+    },
+    {
+      "term": "learns",
+      "count": 1,
+      "frequency": 0.13
+    },
+    {
+      "term": "from",
+      "count": 1,
+      "frequency": 0.13
+    },
+    {
+      "term": "and",
+      "count": 1,
+      "frequency": 0.13
+    },
+    {
+      "term": "uses",
+      "count": 1,
+      "frequency": 0.13
+    }
+  ]
+}

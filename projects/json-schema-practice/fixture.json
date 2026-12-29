@@ -1,0 +1,9 @@
+{
+  "input": "{\"fields\":{\"name\":\"string\",\"age\":\"number\"},\"record\":{\"name\":\"A\",\"age\":\"20\"}}",
+  "expected": {
+    "valid": false,
+    "errors": [
+      "age: expected number"
+    ]
+  }
+}

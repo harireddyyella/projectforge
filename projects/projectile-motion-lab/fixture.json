@@ -1,0 +1,8 @@
+{
+  "input": "20,45",
+  "expected": {
+    "rangeM": 40.77,
+    "timeS": 2.88,
+    "heightM": 10.19
+  }
+}

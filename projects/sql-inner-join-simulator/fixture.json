@@ -1,0 +1,15 @@
+{
+  "input": "{\"left\":[{\"id\":1,\"name\":\"A\"},{\"id\":2,\"name\":\"B\"}],\"right\":[{\"id\":1,\"score\":80}]}",
+  "expected": [
+    {
+      "left": {
+        "id": 1,
+        "name": "A"
+      },
+      "right": {
+        "id": 1,
+        "score": 80
+      }
+    }
+  ]
+}

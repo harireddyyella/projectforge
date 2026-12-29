@@ -1,0 +1,7 @@
+{
+  "input": "5,4,0.15,10",
+  "expected": {
+    "netCubicM": 3,
+    "withAllowanceCubicM": 3.3
+  }
+}

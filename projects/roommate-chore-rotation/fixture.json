@@ -1,0 +1,21 @@
+{
+  "input": "4\nAnu,Ravi,Hari",
+  "expected": [
+    {
+      "week": 1,
+      "assigned": "Anu"
+    },
+    {
+      "week": 2,
+      "assigned": "Ravi"
+    },
+    {
+      "week": 3,
+      "assigned": "Hari"
+    },
+    {
+      "week": 4,
+      "assigned": "Anu"
+    }
+  ]
+}

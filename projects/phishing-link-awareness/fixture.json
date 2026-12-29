@@ -1,0 +1,10 @@
+{
+  "input": "http://192.0.2.1/login",
+  "expected": {
+    "flags": [
+      "No HTTPS",
+      "IP address host"
+    ],
+    "verdict": "Manual verification required"
+  }
+}

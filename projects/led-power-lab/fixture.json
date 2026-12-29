@@ -1,0 +1,7 @@
+{
+  "input": "3,20,5",
+  "expected": {
+    "singleWatts": 0.06,
+    "totalWatts": 0.3
+  }
+}

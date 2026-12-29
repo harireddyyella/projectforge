@@ -1,0 +1,7 @@
+{
+  "input": "1000,0.001,5,1",
+  "expected": {
+    "tauSeconds": 1,
+    "voltage": 3.16
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "input": "2\nA,5\nB,3",
+  "expected": [
+    {
+      "job": "B",
+      "finish": 7,
+      "waiting": 4
+    },
+    {
+      "job": "A",
+      "finish": 8,
+      "waiting": 3
+    }
+  ]
+}

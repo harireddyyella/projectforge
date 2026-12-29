@@ -1,0 +1,17 @@
+{
+  "input": "AI:1,Cloud:2\nS1,AI,Cloud\nS2,AI,Cloud\nS3,Cloud",
+  "expected": [
+    {
+      "student": "S1",
+      "elective": "AI"
+    },
+    {
+      "student": "S2",
+      "elective": "Cloud"
+    },
+    {
+      "student": "S3",
+      "elective": "Cloud"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "input": "10000,25,99.9",
+  "expected": {
+    "allowedFailures": 10,
+    "remaining": -15,
+    "met": false
+  }
+}

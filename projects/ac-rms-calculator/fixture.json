@@ -1,0 +1,7 @@
+{
+  "input": "10",
+  "expected": {
+    "rms": 7.07,
+    "peakToPeak": 20
+  }
+}

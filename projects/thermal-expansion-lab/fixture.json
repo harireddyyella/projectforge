@@ -1,0 +1,7 @@
+{
+  "input": "2,0.000012,50",
+  "expected": {
+    "changeMm": 1.2,
+    "finalLengthMm": 2001.2
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "input": "1000,260,16",
+  "expected": {
+    "columns": 3,
+    "cardWidth": 322.67
+  }
+}

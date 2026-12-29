@@ -1,0 +1,10 @@
+{
+  "input": "100\n1.5,1.2,2.1",
+  "expected": {
+    "heightOfInstrument": 101.5,
+    "reducedLevels": [
+      100.3,
+      99.4
+    ]
+  }
+}

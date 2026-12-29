@@ -1,0 +1,13 @@
+{
+  "input": "SQL stands for;Structured Query Language;structured query language\n2+2;4;5",
+  "expected": [
+    {
+      "question": "sql stands for",
+      "correct": true
+    },
+    {
+      "question": "2+2",
+      "correct": false
+    }
+  ]
+}

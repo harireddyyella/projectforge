@@ -1,0 +1,11 @@
+{
+  "input": "6\n1,2,4,6",
+  "expected": {
+    "lost": [
+      3,
+      5
+    ],
+    "lossPercent": 33.33,
+    "duplicates": 0
+  }
+}

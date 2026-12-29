@@ -1,0 +1,7 @@
+{
+  "input": "6,12,2",
+  "expected": {
+    "leftKN": 8,
+    "rightKN": 4
+  }
+}

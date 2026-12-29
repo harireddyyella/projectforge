@@ -1,0 +1,6 @@
+{
+  "input": "ABCBDAB\nBDCABA",
+  "expected": {
+    "length": 4
+  }
+}

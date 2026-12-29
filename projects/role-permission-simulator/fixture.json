@@ -1,0 +1,6 @@
+{
+  "input": "{\"permissions\":{\"student\":[\"read\"],\"admin\":[\"read\",\"write\"]},\"role\":\"student\",\"action\":\"write\"}",
+  "expected": {
+    "allowed": false
+  }
+}

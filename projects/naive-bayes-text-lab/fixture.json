@@ -1,0 +1,6 @@
+{
+  "input": "apples\nfruit;apples pears\ntech;code git",
+  "expected": {
+    "prediction": "fruit"
+  }
+}

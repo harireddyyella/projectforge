@@ -1,0 +1,16 @@
+{
+  "input": "https://example.com:8443/docs?q=api#intro",
+  "expected": {
+    "protocol": "https:",
+    "host": "example.com",
+    "port": "8443",
+    "path": "/docs",
+    "query": [
+      [
+        "q",
+        "api"
+      ]
+    ],
+    "fragment": "#intro"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "input": "50,62",
+  "expected": {
+    "confirmed": 50,
+    "waitlisted": 12,
+    "available": 0
+  }
+}

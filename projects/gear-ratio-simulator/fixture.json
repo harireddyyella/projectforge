@@ -1,0 +1,8 @@
+{
+  "input": "20,60,900,10",
+  "expected": {
+    "ratio": 3,
+    "outputRPM": 300,
+    "outputTorqueNm": 30
+  }
+}

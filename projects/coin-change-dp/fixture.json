@@ -1,0 +1,6 @@
+{
+  "input": "11\n1,5,7",
+  "expected": {
+    "minimum": 3
+  }
+}
