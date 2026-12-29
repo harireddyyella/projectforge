@@ -1,0 +1,21 @@
+name: AI browser integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'majors/**'
+      - 'tests/ai_browser.py'
+      - '.github/workflows/models.yml'
+permissions:
+  contents: read
+jobs:
+  inference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 package_site.py
+      - run: python3 -m pip install playwright==1.51.0
+      - run: python3 -m playwright install chromium --with-deps
+      - run: python3 tests/ai_browser.py

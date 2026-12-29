@@ -128,8 +128,8 @@ app.addEventListener('submit',e=>{
 function go(name){if(location.hash==='#'+name)render();else location.hash=name}
 let observer;
 function render(){
-  const page=location.hash.slice(1)||'practice';
-  const views={practice,progress:stats,saved,session:question,lab:projectLab};
+  const page=location.hash.slice(1)||'majors';
+  const views={majors,practice,progress:stats,saved,session:question,lab:projectLab};
   observer?.disconnect();
   app.innerHTML=Object.hasOwn(views,page)?views[page]():practice();
   $('saved').textContent=state.saved.length;
@@ -141,3 +141,12 @@ function render(){
 window.addEventListener('hashchange',render);
 window.addEventListener('pageshow',e=>{if(e.persisted)render()});
 render();
+
+function majors(){
+  const projects=[
+    ['pest','FieldLens','Computer vision','Use a camera or upload a close-up photo. Compare possible pest matches, label observations and export evaluation data.','CLIP ViT-B/32'],
+    ['sentiment','ReviewLab','Deep learning · NLP','Analyse English reviews, compare predictions with verified labels and inspect the confusion matrix to find errors.','DistilBERT · SST-2']
+  ];
+  return '<div class="section" style="margin-top:0"><h1>Final-year AI projects</h1><p>Run the application, download the source and evaluate the model with your own data.</p></div><div class="major-grid">'+projects.map(([slug,name,domain,description,model],i)=>
+    '<article class="panel"><div class="cover c'+i+'"><span>'+domain+'</span><strong>'+name+'</strong><span>'+model+'</span></div><p>'+description+'</p><div class="actions"><a class="btn primary" href="majors/'+slug+'/">Launch app ↗</a><a class="btn" href="majors/'+slug+'.zip" download>Source ZIP ↓</a></div></article>').join('')+'</div><div class="section"><h2>Student resources</h2><p>First use downloads pretrained models. Use Wi-Fi and a modern browser. Saved work stays on this device.</p></div><div class="actions"><a class="btn" href="#lab">Campus Help Desk lab →</a><a class="btn" href="#practice">Subject practice →</a><a class="btn" href="https://github.com/harireddyyella/projectforge/tree/main/majors">Project documentation ↗</a></div>';
+}

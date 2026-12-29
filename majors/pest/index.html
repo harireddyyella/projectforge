@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FieldLens · AI pest identification</title><link rel="stylesheet" href="../base.css"></head>
+<body style="--accent:#066b56;--soft:#e1f4ed"><header><a href="../../#majors">← ProjectForge</a><strong>FieldLens · Computer vision</strong></header>
+<main><h1>Identify a possible crop pest</h1><p>Photograph one insect in good light. Keep it close to the centre of the frame.</p>
+<div class="layout"><section><h2>Field image</h2><div class="row"><button id="camera">Start camera</button><button id="capture" hidden>Capture frame</button><button id="off" hidden>Stop camera</button></div>
+<label>Or choose a photo<input type="file" id="file" accept="image/jpeg,image/png,image/webp"></label>
+<video muted playsinline autoplay id="video" hidden></video><canvas id="preview" hidden></canvas>
+<label>Centre zoom <span id="scale">1×</span><input id="zoom" type="range" min="1" max="4" step=".25" value="1" disabled></label>
+<div class="row"><button class="primary" id="analyse" disabled>Analyse photo</button><button id="cancel" hidden>Cancel</button></div>
+<p id="status" role="status"></p><p id="error" role="alert"></p><p class="note">CLIP runs on your device. First use downloads a large model from Hugging Face. Images stay in memory.</p></section>
+<section><h2>Possible matches</h2><div id="output"><p class="empty">Choose a photo or capture a frame to compare insect categories.</p></div>
+<p class="note">Scores are relative to the labels offered. A confident match can still be wrong. Confirm with an agricultural expert before acting.</p></section></div>
+<section style="margin-top:18px"><div class="row"><h2>Observation log</h2><button id="export">Export CSV</button></div><p class="note">Only saved predictions and your labels are stored in this browser.</p><div id="history"></div></section>
+<details><summary>Project assignment and model limits</summary><p>This is whole-image zero-shot classification with <a href="https://huggingface.co/Xenova/clip-vit-base-patch32">CLIP ViT-B/32</a>. It cannot locate or count multiple insects. The candidate list is limited.</p><ol><li>Collect labelled insect photos with permission. Include beneficial insects and empty leaves.</li><li>Compare a wide shot and a close crop. Record each prediction with the independently verified label.</li><li>Export the log. Measure top-one accuracy per class and report the fraction flagged uncertain. Compare with a specialist model on the same held-out photos.</li></ol></details>
+</main><script type="module" src="app.mjs"></script></body></html>

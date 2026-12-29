@@ -13,3 +13,13 @@ with ZipFile(site/'campus-help-desk.zip', 'w', ZIP_DEFLATED) as archive:
     for name in ('README.md','schema.sql','server.py','test_server.py','web/index.html',
                  'web/desk.css','web/desk.mjs','web/model.mjs','.gitignore'):
         archive.write(Path('lab')/name, 'campus-help-desk/'+name)
+
+for project in ('pest','sentiment'):
+    destination=site/'majors'
+    copytree(Path('majors')/project,destination/project)
+    with ZipFile(destination/(project+'.zip'),'w',ZIP_DEFLATED) as archive:
+        for file in ['ai.mjs','base.css','shared.mjs','model.mjs','README.md',
+                     project+'/app.mjs',project+'/index.html']:
+            source=Path('majors')/file
+            copy2(source,destination/file)
+            archive.write(source, 'projectforge-'+project+'/'+file)

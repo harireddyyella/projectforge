@@ -1,4 +1,10 @@
-# ProjectForge | B.Tech practice
+# ProjectForge · Fourth-year major projects
+
+[Live AI projects](https://harireddyyella.github.io/projectforge/#majors) · [Applications, model references and evaluation assignments](majors/README.md)
+
+The long-term target is 2,000 distinct live major projects. The existing 111 programs and quizzes are separate learning resources. The current AI batch includes camera-based candidate matching and English sentiment classification. Both use pretrained models.
+
+## B.Tech practice
 
 [Practice website](https://harireddyyella.github.io/projectforge/) · [Campus Help Desk](lab/) · [Build guide](https://harireddyyella.github.io/projectforge/#lab) · [Standalone source ZIP](https://harireddyyella.github.io/projectforge/campus-help-desk.zip)
 

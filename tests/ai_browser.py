@@ -1,0 +1,43 @@
+"""Integration tests with actual model downloads. No user photos or camera required."""
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+from playwright.sync_api import sync_playwright
+
+http = ThreadingHTTPServer(('127.0.0.1', 0),SimpleHTTPRequestHandler)
+Thread(target=http.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{http.server_port}/site/majors/'
+with sync_playwright() as pw:
+    browser=pw.chromium.launch()
+    page=browser.new_page()
+    page.on('pageerror',lambda error:print(str(error),flush=True))
+    page.on('console',lambda message:print(message.text[:200],flush=True))
+    def infer():
+        page.click('#analyse')
+        page.wait_for_function("document.querySelector('#error').textContent || document.querySelector('#status').textContent.match(/complete|Analysed/)",timeout=330000)
+        error=page.inner_text('#error')
+        assert not error,error
+        print(page.inner_text('#output'),flush=True)
+
+    page.goto(base+'sentiment/')
+    infer()
+    assert page.locator('.entry').count()==4
+    assert 'POSITIVE' in page.locator('.tag').first.inner_text()
+    assert 'NEGATIVE' in page.locator('.tag').nth(1).inner_text()
+    page.click('#save')
+    page.reload()
+    page.click('#restore')
+    assert page.locator('.entry').count()==4
+    page.goto(base+'pest/')
+    # A synthetic frame checks the processing path only, never biological accuracy.
+    page.set_content('<body style="background:#387642"><h1>Sample frame</h1></body>')
+    frame=page.screenshot()
+    page.goto(base+'pest/')
+    page.set_input_files('#file',{'name':'sample.png','mimeType':'image/png','buffer':frame})
+    infer()
+    assert page.locator('.bar').count()==5
+    page.click('#save')
+    page.reload()
+    assert page.locator('#history .entry').count()==1
+    browser.close()
+http.shutdown()
