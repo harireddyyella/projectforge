@@ -17,6 +17,17 @@ with sync_playwright() as p:
     page.goto(base+'?catalog=5#majors')
     page.wait_for_selector('.major-grid article')
     assert page.locator('.major-grid article').count()>=5
+    page.click('main a[href="#collection"]')
+    page.wait_for_selector('.references article')
+    assert page.locator('.references a').evaluate_all("els=>els.map(e=>e.href)") == ["https://github.com/gaganmanku96/Finding-missing-person-using-AI","https://github.com/amberkakkar01/Health-Care-Chatbot","https://github.com/SamirPaulb/real-time-voice-translator","https://github.com/Vatshayan/Fake-News-Detection-Project","https://github.com/Vatshayan/Face-recognition-Attendance-System-Project","https://github.com/Vatshayan/Final-Year-Disease-Prediction-Project"]
+    page.set_viewport_size({'width':390,'height':844})
+    for summary in page.locator('.references summary').all():
+        summary.click()
+    assert page.locator('.references details[open]').count()==6
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.click('main a[href="#majors"]')
+    page.wait_for_selector('.major-grid article')
+    page.set_viewport_size({'width':1280,'height':800})
     for slug,field,value,expected in [
         ('condition','query','2.6,76,9.2','Overload'),
         ('timetable','days','4','Thu'),

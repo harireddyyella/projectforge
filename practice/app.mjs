@@ -135,7 +135,7 @@ try{
 let observer;
 function render(){
   const page=location.hash.slice(1)||'majors';
-  const views={majors,practice,progress:stats,saved,session:question,lab:projectLab};
+  const views={majors,collection,practice,progress:stats,saved,session:question,lab:projectLab};
   observer?.disconnect();
   app.innerHTML=Object.hasOwn(views,page)?views[page]():practice();
   $('saved').textContent=state.saved.length;
@@ -149,6 +149,69 @@ window.addEventListener('pageshow',e=>{if(e.persisted)render()});
 render();
 
 function majors(){
-  return '<div class="section" style="margin-top:0"><h1>Final-year projects</h1><p>'+projects.length+' live applications · Run a project, download the source and try the assignment.</p></div><div class="major-grid">'+projects.map(([slug,name,domain,description,model],i)=>
+  return '<div class="section" style="margin-top:0"><h1>Final-year projects</h1><p>'+projects.length+' live applications · Run a project, download the source and try the assignment.</p><a class="btn" href="#collection">Explore 6 AI repositories →</a></div><div class="major-grid">'+projects.map(([slug,name,domain,description,model],i)=>
     '<article class="panel"><div class="cover c'+(i%5)+'"><span>'+domain+'</span><strong>'+name+'</strong><span>'+model+'</span></div><p>'+description+'</p><div class="actions"><a class="btn primary" href="majors/'+slug+'/">Launch app ↗</a><a class="btn" href="majors/'+slug+'.zip" download>Source ZIP ↓</a></div></article>').join('')+'</div><div class="section"><h2>Student resources</h2><p>FieldLens and ReviewLab download pretrained models on first use. Use Wi-Fi and a modern browser. Saved work stays on this device.</p></div><div class="actions"><a class="btn" href="#lab">Campus Help Desk lab →</a><a class="btn" href="#practice">Subject practice →</a><a class="btn" href="https://github.com/harireddyyella/projectforge/tree/main/majors">Project documentation ↗</a></div>';
+}
+
+function collection(){
+  const sources=[
+  [
+    "TraceLens",
+    "Missing-person search",
+    "Compare a fictional missing-person report with a submitted sighting.",
+    "Start with Home.py and mobile_app.py. Use synthetic faces and record how often an unrelated photo produces a match.",
+    "gaganmanku96/Finding-missing-person-using-AI",
+    "Check reuse terms"
+  ],
+  [
+    "CareQuery",
+    "Healthcare chatbot",
+    "Explore how a chatbot handles common health questions using keyword rules.",
+    "Read chatbot_py.py and gui.py. Test five fictional FAQs, paraphrase them and count how often the answer changes. Educational use only.",
+    "amberkakkar01/Health-Care-Chatbot",
+    "MIT"
+  ],
+  [
+    "VoxBridge",
+    "Real-time voice translation",
+    "Follow a spoken sentence from microphone input to translated audio.",
+    "Review requirements.txt and main.py in the desktop project. Use your own speech and compare the delay for short and long sentences.",
+    "SamirPaulb/real-time-voice-translator",
+    "GPL-2.0"
+  ],
+  [
+    "NewsLens",
+    "Fake news classification",
+    "Study how a text classifier assigns labels to news articles.",
+    "Inspect fake_news_code_d.ipynb. Check for repeated headlines across training and test sets. The author reports that some code is private.",
+    "Vatshayan/Fake-News-Detection-Project",
+    "Check reuse terms"
+  ],
+  [
+    "RosterCam",
+    "Face recognition attendance",
+    "Explore how a camera match becomes an attendance entry.",
+    "Trace AttendanceProject.py with simulated students. Test duplicate check-ins and unknown faces before evaluating errors.",
+    "Vatshayan/Face-recognition-Attendance-System-Project",
+    "Check reuse terms"
+  ],
+  [
+    "SymptomLab",
+    "Disease prediction",
+    "Study how machine learning maps symptom patterns to disease labels.",
+    "Review Project_code1.ipynb. Use fictional cases to compare per-class recall with overall accuracy. For coursework only. Never use predictions for diagnosis.",
+    "Vatshayan/Final-Year-Disease-Prediction-Project",
+    "Check reuse terms"
+  ]
+];
+  return `<div class="section" style="margin-top:0"><h1>AI collection</h1>
+    <p>Six external GitHub projects for independent study. Each has a ProjectForge display name and links to its original author. Setup and code availability vary.</p>
+    <a class="btn" href="#majors">← Live applications</a></div>
+    <div class="major-grid references">${sources.map(([title,topic,desc,task,repo,terms],i)=>
+    `<article class="panel">
+      <div class="cover c${i%5}"><span>${topic}</span><strong>${title}</strong><span>GitHub · @${repo.split('/')[0]}</span></div>
+      <p>${desc}</p>
+      <details><summary>Student exercise</summary><p>${task}</p></details>
+      <div class="actions"><a class="btn primary" aria-label="Open ${title} on GitHub" href="https://github.com/${repo}" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a><small>${terms}</small></div>
+    </article>`).join('')}</div>`;
 }
