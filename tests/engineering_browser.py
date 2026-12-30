@@ -22,6 +22,9 @@ with sync_playwright() as p:
     page.wait_for_selector('.request')
     assert page.locator('.request').count()==100
     assert page.locator('.request a[download]').count()>=14
+    for number,slug in [(43,'lost'),(49,'canteen'),(52,'grocery')]:
+        row=page.locator('.request').nth(number-1)
+        assert row.locator('a[download]').get_attribute('href')==f'majors/{slug}.zip'
     page.check('#onlyLive')
     assert page.locator('.request:visible').count()==page.locator('.request a[download]').count()
     with page.expect_download() as bundle:

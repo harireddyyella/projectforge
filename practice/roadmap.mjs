@@ -50,7 +50,7 @@ export const requests=[
 ["Canteen Pre-Ordering App","canteen",""],
 ["Student Expense Manager App","",""],
 ["Fitness Tracking App","",""],
-["Smart Grocery List Manager","",""],
+["Smart Grocery List Manager","grocery",""],
 ["Library Management App","library",""],
 ["Public Grievance Reporting App","",""],
 ["Disaster Management & Emergency Alert App","",""],
