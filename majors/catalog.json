@@ -1,8 +1,11 @@
 [
-  ["news","NewsLens","Natural language processing","Train a headline classifier, inspect word contributions and evaluate errors on a held-out dataset.","Multinomial Naive Bayes"],
-  ["condition","MotorLab","Industrial machine learning","Train a motor condition classifier, check errors on unseen machines and inspect the nearest readings.","K-nearest neighbours"],
-  ["energy","WattWatch","Energy analytics","Find unusual consumption and compare next-week electricity forecasts using daily meter readings.","Time-series forecasting"],
-  ["timetable","Slotwise","Operations research","Schedule college classes across rooms and faculty, then export individual timetables.","Constraint solving"],
-  ["pest","FieldLens","Computer vision","Compare possible insect matches from a close-up photo, label observations and export evaluation data.","CLIP ViT-B/32"],
-  ["sentiment","ReviewLab","Deep learning · NLP","Analyse English reviews, compare model predictions with reference labels and inspect the confusion matrix.","DistilBERT · SST-2"]
+  ["campus", "CampusGuide", "Information retrieval", "Ask questions about a campus handbook, inspect matching passages and test how often the system finds the right answer.", "BM25 ranking"],
+  ["buildflow", "BuildFlow", "DevOps engineering", "Simulate a CI pipeline, identify its critical path and compare completion times under different runner limits.", "Dependency scheduling"],
+  ["signal", "SignalLab", "Electronics and instrumentation", "Locate interference in sensor data, filter the signal and compare time and frequency plots before and after processing.", "FFT and FIR filtering"],
+  ["news", "NewsLens", "Natural language processing", "Train a headline classifier, inspect word contributions and evaluate errors on a held-out dataset.", "Multinomial Naive Bayes"],
+  ["condition", "MotorLab", "Industrial machine learning", "Train a motor condition classifier, check errors on unseen machines and inspect the nearest readings.", "K-nearest neighbours"],
+  ["energy", "WattWatch", "Energy analytics", "Find unusual consumption and compare next-week electricity forecasts using daily meter readings.", "Time-series forecasting"],
+  ["timetable", "Slotwise", "Operations research", "Schedule college classes across rooms and faculty, then export individual timetables.", "Constraint solving"],
+  ["pest", "FieldLens", "Computer vision", "Compare possible insect matches from a close-up photo, label observations and export evaluation data.", "CLIP ViT-B/32"],
+  ["sentiment", "ReviewLab", "Deep learning · NLP", "Analyse English reviews, compare model predictions with reference labels and inspect the confusion matrix.", "DistilBERT · SST-2"]
 ]

@@ -128,7 +128,7 @@ app.addEventListener('submit',e=>{
 function go(name){if(location.hash==='#'+name)render();else location.hash=name}
 let projects=[];
 try{
-  const response=await fetch('./majors/catalog.json?v=7');
+  const response=await fetch('./majors/catalog.json?v=8');
   if(!response.ok)throw Error();
   projects=await response.json();
 }catch{$('warning').textContent='Project catalog unavailable. Reload when connected.'}

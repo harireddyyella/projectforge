@@ -3,6 +3,7 @@ export const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':
 export const stats=pairs=>'<div class="stats">'+pairs.map(([name,value])=>'<div><small>'+name+'</small><strong>'+esc(value)+'</strong></div>').join('')+'</div>';
 export function download(name,rows){
   const content=rows.map(row=>row.map(cell=>{
+    if(typeof cell==='number'&&Number.isFinite(cell))return String(cell);
     let v=String(cell);
     if(/^\s*[=+@-]/.test(v))v="'"+v;
     return '"'+v.replaceAll('"','""')+'"';

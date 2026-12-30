@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SignalLab · Electronics and instrumentation</title><link rel="stylesheet" href="../base.css"><style>svg{display:block;width:100%;background:#f6f8fc;border-radius:10px;margin:8px 0 14px}#report td{overflow-wrap:anywhere}#report h3{margin-bottom:6px}.row{flex-wrap:wrap}</style></head>
+<body style="--accent:#984522"><header><a href="../../#majors">← ProjectForge</a><strong>SignalLab · Electronics and instrumentation</strong></header>
+<main><h1>Sensor noise workbench</h1><p>Locate interference in sensor data, filter the signal and compare time and frequency plots before and after processing.</p>
+<div class="layout planner"><form id="inputs"><h2>FFT and FIR filtering</h2><label>Sample rate (Hz)<input type="number" name="rate" min="1" max="96000" required></label><label>Low-pass cutoff (Hz)<input id="cutoff" step="any" type="number" name="cutoff" required></label><label>Filter length<select name="taps"><option>15</option><option>31</option><option>63</option></select></label>
+<button class="primary">Filter readings</button><button type="button" id="sample">Load sample</button>
+<p role="status" id="notice"></p><p role="alert" id="error"></p>
+<label>Uniform samples · one amplitude per row or comma-separated. Use 64 to 4096 readings.<textarea name="data" id="data" required rows="9"></textarea></label>
+<label>Import plain CSV without header<input id="file" type="file" accept=".txt,.csv"></label><p class="note">The example combines a 32 Hz signal with 180 Hz interference. Amplitudes use arbitrary units. Filtering may remove real features.</p></form>
+<section id="report" aria-label="Results"></section></div>
+<details><summary>Final-year assignment</summary><p>Sweep the cutoff and filter length. Record the effect on both sample tones and compare boundary behaviour. Repeat with a frequency between FFT bins and explain spectral leakage.</p><a href="../signal.zip">Download source and guide</a></details>
+</main><script type="module" src="app.mjs"></script></body></html>

@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CampusGuide · Information retrieval</title><link rel="stylesheet" href="../base.css"><style>svg{display:block;width:100%;background:#f6f8fc;border-radius:10px;margin:8px 0 14px}#report td{overflow-wrap:anywhere}#report h3{margin-bottom:6px}.row{flex-wrap:wrap}</style></head>
+<body style="--accent:#5140af"><header><a href="../../#majors">← ProjectForge</a><strong>CampusGuide · Information retrieval</strong></header>
+<main><h1>Campus FAQ assistant</h1><p>Ask questions about a campus handbook, inspect matching passages and test how often the system finds the right answer.</p>
+<div class="layout planner"><form id="inputs"><h2>BM25 ranking</h2><label>Your question<input id="query" name="query" required maxlength="250"></label><label>Minimum matching words<input type="number" min="1" max="10" name="min" required></label><label>Evaluation set · expected ID, question<textarea name="checks" rows="5" required></textarea></label>
+<button class="primary">Ask a question</button><button type="button" id="sample">Load sample</button>
+<p role="status" id="notice"></p><p role="alert" id="error"></p>
+<label>FAQ rows · ID, search phrases, answer. Commas allowed in answers.<textarea name="data" id="data" required rows="9"></textarea></label>
+<label>Import plain CSV without header<input id="file" type="file" accept=".txt,.csv"></label><p class="note">Use fictional or public FAQs only. A match retrieves the exact stored answer. It does not confirm current college policy.</p></form>
+<section id="report" aria-label="Results"></section></div>
+<details><summary>Final-year assignment</summary><p>Compare one and two required word matches. Record the number of missed questions and incorrect answers. Add Telugu aliases and test paraphrases without editing your evaluation examples.</p><a href="../campus.zip">Download source and guide</a></details>
+</main><script type="module" src="app.mjs"></script></body></html>

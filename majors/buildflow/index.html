@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BuildFlow · DevOps engineering</title><link rel="stylesheet" href="../base.css"><style>svg{display:block;width:100%;background:#f6f8fc;border-radius:10px;margin:8px 0 14px}#report td{overflow-wrap:anywhere}#report h3{margin-bottom:6px}.row{flex-wrap:wrap}</style></head>
+<body style="--accent:#006653"><header><a href="../../#majors">← ProjectForge</a><strong>BuildFlow · DevOps engineering</strong></header>
+<main><h1>CI pipeline simulator</h1><p>Simulate a CI pipeline, identify its critical path and compare completion times under different runner limits.</p>
+<div class="layout planner"><form id="inputs"><h2>Dependency scheduling</h2><label>Parallel runners<input type="number" id="workers" name="workers" min="1" max="16" required></label><label>Priority<select name="mode"><option value="critical">Longest remaining chain</option><option value="listed">Input order</option></select></label><label>Simulated failed job (optional)<input name="failure" placeholder="e.g. test"></label>
+<button class="primary">Schedule pipeline</button><button type="button" id="sample">Load sample</button>
+<p role="status" id="notice"></p><p role="alert" id="error"></p>
+<label>Job name, minutes, space-separated prerequisites. Use - for no dependencies.<textarea name="data" id="data" required rows="9"></textarea></label>
+<label>Import plain CSV without header<input id="file" type="file" accept=".txt,.csv"></label><p class="note">This simulation uses fixed durations and identical workers. A failure blocks dependent jobs while independent jobs continue.</p></form>
+<section id="report" aria-label="Results"></section></div>
+<details><summary>Final-year assignment</summary><p>Benchmark each priority strategy with one to six runners. Find the first capacity where more runners no longer shorten this pipeline. Fail the test job and inspect which jobs can still run.</p><a href="../buildflow.zip">Download source and guide</a></details>
+</main><script type="module" src="app.mjs"></script></body></html>

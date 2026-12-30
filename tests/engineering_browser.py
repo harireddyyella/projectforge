@@ -14,9 +14,9 @@ else:
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome')
     page=browser.new_page()
-    page.goto(base+'?catalog=7#majors')
+    page.goto(base+'?catalog=8#majors')
     page.wait_for_selector('.major-grid article')
-    assert page.locator('.major-grid article').count()>=6
+    assert page.locator('.major-grid article').count()>=9
     page.click('main a[href="#collection"]')
     page.wait_for_selector('.references article')
     assert page.locator('.references a[target=_blank]').evaluate_all("els=>els.map(e=>e.href)") == ["https://github.com/gaganmanku96/Finding-missing-person-using-AI","https://github.com/amberkakkar01/Health-Care-Chatbot","https://github.com/SamirPaulb/real-time-voice-translator","https://github.com/Vatshayan/Fake-News-Detection-Project","https://github.com/Vatshayan/Face-recognition-Attendance-System-Project","https://github.com/Vatshayan/Final-Year-Disease-Prediction-Project"]
@@ -29,12 +29,30 @@ with sync_playwright() as p:
     page.wait_for_selector('.major-grid article')
     page.set_viewport_size({'width':1280,'height':800})
     for slug,field,value,expected in [
+        ('campus','query','బస్సు','transport desk'),
+        ('buildflow','workers','1','27 min'),
+        ('signal','cutoff','100','100 Hz'),
         ('news','query','quasar nebula','No matching words'),
         ('condition','query','2.6,76,9.2','Overload'),
         ('timetable','days','4','Thu'),
         ('energy','rate','0','₹0')]:
         page.goto(base+'majors/'+slug+'/')
         page.wait_for_selector('#export')
+        if slug=='buildflow':
+            page.fill('[name=failure]','compile')
+            page.click('button.primary')
+            assert 'Pipeline failed' in page.inner_text('#report')
+            assert 'Blocked' in page.inner_text('#report')
+            page.fill('[name=failure]','')
+        if slug=='campus':
+            page.fill('#query','quasar')
+            page.click('button.primary')
+            assert 'No matching entry' in page.inner_text('#report')
+        if slug=='signal':
+            assert page.locator('#report svg').count()==2
+            with page.expect_download() as freq:
+                page.click('#freq')
+            assert len(freq.value.path().read_text().splitlines())==258
         if slug=='news':
             page.select_option('#filter','wrong')
             assert page.locator('#history .entry').count()==2
@@ -60,7 +78,7 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.set_viewport_size({'width':1300,'height':850})
-        page.goto(base+'?catalog=7#majors')
+        page.goto(base+'?catalog=8#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:
