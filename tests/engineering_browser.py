@@ -14,9 +14,21 @@ else:
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome')
     page=browser.new_page()
-    page.goto(base+'?catalog=9#majors')
+    page.goto(base+'?catalog=10#majors')
     page.wait_for_selector('.major-grid article')
-    assert page.locator('.major-grid article').count()>=11
+    assert page.locator('.major-grid article').count()>=14
+    count=page.locator('.major-grid article').count()
+    page.click('main a[href="#roadmap"]')
+    page.wait_for_selector('.request')
+    assert page.locator('.request').count()==100
+    assert page.locator('.request a[download]').count()>=5
+    page.check('#onlyLive')
+    assert page.locator('.request:visible').count()==page.locator('.request a[download]').count()
+    with page.expect_download() as bundle:
+        page.locator('a[href="projectforge-live.zip"]').click()
+    with ZipFile(bundle.value.path()) as z:
+        assert z.testzip() is None and len([n for n in z.namelist() if n.endswith('/app.mjs')])==count
+    page.click('main a[href="#majors"]')
     page.click('main a[href="#collection"]')
     page.wait_for_selector('.references article')
     assert page.locator('.references a[target=_blank]').evaluate_all("els=>els.map(e=>e.href)") == ["https://github.com/gaganmanku96/Finding-missing-person-using-AI","https://github.com/amberkakkar01/Health-Care-Chatbot","https://github.com/SamirPaulb/real-time-voice-translator","https://github.com/Vatshayan/Fake-News-Detection-Project","https://github.com/Vatshayan/Face-recognition-Attendance-System-Project","https://github.com/Vatshayan/Final-Year-Disease-Prediction-Project"]
@@ -29,6 +41,9 @@ with sync_playwright() as p:
     page.wait_for_selector('.major-grid article')
     page.set_viewport_size({'width':1280,'height':800})
     for slug,field,value,expected in [
+        ('resume','skills','Python, Kubernetes','kubernetes'),
+        ('split','group','Trip 2026','Trip 2026'),
+        ('movies','language','Telugu','Telugu'),
         ('routes','closed','R1 R3','No route'),
         ('stock','days','8','8 days'),
         ('campus','query','బస్సు','transport desk'),
@@ -40,6 +55,17 @@ with sync_playwright() as p:
         ('energy','rate','0','₹0')]:
         page.goto(base+'majors/'+slug+'/')
         page.wait_for_selector('#export')
+        if slug=='resume':
+            page.fill('#draft',page.input_value('#data')+' AWS Jenkins Kubernetes')
+            page.click('button.primary')
+            assert 'Revision' in page.inner_text('#report')
+        if slug=='split':
+            page.locator('[data-pay]').first.click()
+            assert page.input_value('#paid')
+        if slug=='movies':
+            before=page.input_value('#data')
+            page.locator('[data-rate]').first.click()
+            assert before!=page.input_value('#data')
         if slug=='routes':
             page.click('#report summary')
             page.click('[data-close="R1"]')
@@ -92,7 +118,7 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.set_viewport_size({'width':1300,'height':850})
-        page.goto(base+'?catalog=9#majors')
+        page.goto(base+'?catalog=10#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:

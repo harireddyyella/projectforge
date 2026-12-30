@@ -40,3 +40,23 @@ for project,*metadata in json.loads(registry.read_text()):
         for source in root.rglob('*'):
             if source.is_file():
                 archive.write(source,'projectforge-'+project+'/'+str(source.relative_to('majors')))
+
+# Collect only runnable major projects and their shared dependencies.
+from html import escape
+with ZipFile(site/'projectforge-live.zip','w',ZIP_DEFLATED) as archive:
+    links=[]
+    for slug,name,*_ in json.loads(registry.read_text()):
+        links.append(f'<li><a href="majors/{slug}/">{escape(name)}</a></li>')
+    archive.writestr('projectforge/index.html','<!doctype html><meta charset="utf-8"><title>ProjectForge</title><h1>ProjectForge</h1><ol>'+''.join(links)+'</ol>')
+    archive.writestr('projectforge/README.md',"""# ProjectForge
+
+Run python3 -m http.server 8080 --bind 127.0.0.1 from this folder. Open http://127.0.0.1:8080/ to choose a project.
+For student guides see majors/APP/README.md or majors/README.md for FieldLens and ReviewLab.
+Those two AI labs download models on demand. Run node --test tests/*.test.mjs using Node 22.
+Each app stores its own work in this browser. Unpack before running. Individual ZIP links refer to the hosted site.
+""")
+    for source in destination.rglob('*'):
+        if source.is_file() and source.suffix!='.zip':
+            archive.write(source,'projectforge/'+str(source.relative_to(site)))
+    for name in ['ai.test.mjs','engineering.test.mjs']:
+        archive.write(Path('tests')/name,'projectforge/tests/'+name)

@@ -21,3 +21,4 @@ footer{justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--l
 .references .actions{align-items:center;flex-wrap:wrap}
 .references small{color:#535c74}
 @media(max-width:1060px){.head{height:auto;flex-wrap:wrap;padding-top:12px}.head nav{order:3;overflow:auto;white-space:nowrap;width:100%;gap:16px;height:48px}}
+.request:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #e3e6ee;padding:14px 0}.projectGroup .actions{margin:0;flex-wrap:wrap}.request small{color:#59657c}.projectGroup[hidden],.request[hidden]{display:none}

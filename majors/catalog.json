@@ -1,4 +1,7 @@
 [
+  ["resume", "RoleFit", "Natural language processing", "Compare two résumé drafts against a job description and inspect the evidence for each skill.", "TF-IDF and ATS practice rubric"],
+  ["split", "ShareTab", "Student finance", "Track group expenses, calculate individual shares and record repayments in a shared-cost ledger.", "Integer accounting and settlement"],
+  ["movies", "ReelMatch", "Recommendation systems", "Rate films, explore personalized suggestions and see which tags changed the ranking.", "Content-based recommendation"],
   ["routes", "CampusWay", "Transport engineering", "Plan a shuttle route, close roads and inspect alternative paths and unreachable stops.", "Dijkstra shortest paths"],
   ["stock", "StockLab", "Industrial engineering", "Compare reorder policies on historical demand, evaluate on held-out days and audit outstanding orders.", "Inventory simulation"],
   ["campus", "CampusGuide", "Information retrieval", "Ask questions about a campus handbook, inspect matching passages and test how often the system finds the right answer.", "BM25 ranking"],

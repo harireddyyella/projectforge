@@ -7,3 +7,6 @@ import '../majors/buildflow/test.mjs';
 import '../majors/signal/test.mjs';
 import '../majors/routes/test.mjs';
 import '../majors/stock/test.mjs';
+import '../majors/resume/test.mjs';
+import '../majors/split/test.mjs';
+import '../majors/movies/test.mjs';
