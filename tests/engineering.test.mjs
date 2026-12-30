@@ -16,3 +16,6 @@ import '../majors/sales/test.mjs';
 import '../majors/housing/test.mjs';
 import '../majors/library/test.mjs';
 import '../majors/laundry/test.mjs';
+import '../majors/lost/test.mjs';
+import '../majors/canteen/test.mjs';
+import '../majors/grocery/test.mjs';

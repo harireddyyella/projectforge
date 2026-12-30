@@ -1,4 +1,7 @@
 [
+  ["lost", "CampusFind", "Campus services", "Log lost and found reports, rank possible matches and record verified handovers.", "Lost and found desk"],
+  ["canteen", "MealSlot", "Campus dining", "Reserve meal portions, manage pickup windows and track tickets through a simulated kitchen.", "Canteen pre-orders"],
+  ["grocery", "PantryPlan", "Personal productivity", "Calculate low-cost pack combinations, check a shopping budget and update pantry stock from purchases.", "Grocery planner"],
   ["library", "ShelfDesk", "Library management", "Register copies, check books out, track overdue loans and manage first-in-first-out reservations.", "Circulation desk"],
   ["laundry", "WashQueue", "Hostel services", "Reserve laundry machines, join waiting lists and reassign released slots in queue order.", "Laundry schedule"],
   ["sales", "SalesScope", "Retail analytics", "Forecast weekly demand and revenue for multiple products and compare four models on later sales.", "Rolling forecast evaluation"],

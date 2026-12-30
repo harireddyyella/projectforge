@@ -14,14 +14,14 @@ else:
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome')
     page=browser.new_page()
-    page.goto(base+'?catalog=13#majors')
+    page.goto(base+'?catalog=14#majors')
     page.wait_for_selector('.major-grid article')
-    assert page.locator('.major-grid article').count()>=20
+    assert page.locator('.major-grid article').count()>=23
     count=page.locator('.major-grid article').count()
     page.click('main a[href="#roadmap"]')
     page.wait_for_selector('.request')
     assert page.locator('.request').count()==100
-    assert page.locator('.request a[download]').count()>=11
+    assert page.locator('.request a[download]').count()>=14
     page.check('#onlyLive')
     assert page.locator('.request:visible').count()==page.locator('.request a[download]').count()
     with page.expect_download() as bundle:
@@ -40,12 +40,45 @@ with sync_playwright() as p:
     page.click('main a[href="#majors"]')
     page.wait_for_selector('.major-grid article')
     page.set_viewport_size({'width':1280,'height':800})
-    for slug in ('library','laundry'):
+    for slug in ('lost','canteen','grocery','library','laundry'):
         page.set_viewport_size({'width':390,'height':844})
         page.goto(base+'majors/'+slug+'/')
         page.wait_for_selector('#metrics strong')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-        if slug=='library':
+        if slug=='lost':
+            page.click('[data-kind="Rejected"]')
+            page.click('#audit summary')
+            page.click('[data-undo="0"]')
+            page.click('[data-kind="Returned"]')
+            page.get_by_text('No matching pairs.',exact=False).wait_for()
+            page.fill('#item','Blue umbrella')
+            page.fill('#place','Block C')
+            page.click('#add button')
+            page.get_by_text('All reports',exact=True).click()
+            page.get_by_text('Lost #5 Blue umbrella',exact=False).wait_for()
+        elif slug=='canteen':
+            page.fill('#qty0','12')
+            page.click('#cart button')
+            page.wait_for_selector('#error:not(:empty)')
+            page.fill('#qty0','0')
+            page.fill('#qty1','2')
+            page.fill('#qty4','1')
+            page.click('#cart button')
+            for action in ['Cooking','Ready','Collected']:
+                page.click('[data-ticket="2"][data-action="'+action+'"]')
+            page.get_by_text('#2 · C02 · Collected').wait_for()
+        elif slug=='grocery':
+            page.fill('#budget','100')
+            page.click('#funds button')
+            page.get_by_text('₹100',exact=True).wait_for()
+            page.click('#buy')
+            page.wait_for_selector('#error:not(:empty)')
+            page.fill('#budget','450')
+            page.click('#funds button')
+            page.get_by_text('₹450',exact=True).wait_for()
+            page.click('#buy')
+            page.get_by_text('Rice · 3000 / 3000 g').wait_for()
+        elif slug=='library':
             page.fill('#copy','X99')
             page.fill('#title','Compiler Design')
             page.click('#add button')
@@ -75,14 +108,21 @@ with sync_playwright() as p:
         try:
             page.reload()
             page.wait_for_selector('#metrics strong',timeout=8000)
-            if slug=='library':
+            if slug=='lost':
+                page.get_by_text('All reports',exact=True).click()
+                page.get_by_text('Lost #5 Blue umbrella',exact=False).wait_for()
+            elif slug=='canteen':
+                page.get_by_text('#2 · C02 · Collected').wait_for()
+            elif slug=='grocery':
+                page.get_by_text('Rice · 3000 / 3000 g').wait_for()
+            elif slug=='library':
                 page.get_by_text('Reserved for S03').wait_for()
             else:
                 page.fill('#resident','R102')
                 page.get_by_text('#3 · Booked').wait_for()
         finally:
             page.context.set_offline(False)
-        page.goto(base+'?catalog=13#majors')
+        page.goto(base+'?catalog=14#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:
@@ -194,7 +234,7 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.set_viewport_size({'width':1300,'height':850})
-        page.goto(base+'?catalog=13#majors')
+        page.goto(base+'?catalog=14#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:
