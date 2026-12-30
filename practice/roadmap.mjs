@@ -77,7 +77,7 @@ export const requests=[
 ["Website Uptime & Alert Dashboard","",""],
 ["Login Anomaly Detection System","",""],
 ["Image Steganography Tool","",""],
-["Plagiarism Detection System","",""],
+["Plagiarism Detection System","overlap",""],
 ["AI Code Review & Error Explainer","",""],
 ["Smart Irrigation System","",""],
 ["Smart Energy Meter with Theft Alerts","",""],
@@ -97,6 +97,6 @@ export const requests=[
 ["Movie Recommendation System","movies",""],
 ["Music Recommendation System","",""],
 ["College Timetable Generator","timetable",""],
-["DSA Algorithm Visualizer","",""],
+["DSA Algorithm Visualizer","trace",""],
 ["Natural Language to SQL Assistant","",""]
 ];

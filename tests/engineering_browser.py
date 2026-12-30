@@ -14,18 +14,18 @@ else:
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome')
     page=browser.new_page()
-    page.goto(base+'?catalog=10#majors')
+    page.goto(base+'?catalog=11#majors')
     page.wait_for_selector('.major-grid article')
-    assert page.locator('.major-grid article').count()>=14
+    assert page.locator('.major-grid article').count()>=16
     count=page.locator('.major-grid article').count()
     page.click('main a[href="#roadmap"]')
     page.wait_for_selector('.request')
     assert page.locator('.request').count()==100
-    assert page.locator('.request a[download]').count()>=5
+    assert page.locator('.request a[download]').count()>=7
     page.check('#onlyLive')
     assert page.locator('.request:visible').count()==page.locator('.request a[download]').count()
     with page.expect_download() as bundle:
-        page.locator('a[href="projectforge-live.zip"]').click()
+        page.locator('a[href^="projectforge-live.zip"]').click()
     with ZipFile(bundle.value.path()) as z:
         assert z.testzip() is None and len([n for n in z.namelist() if n.endswith('/app.mjs')])==count
     page.click('main a[href="#majors"]')
@@ -41,6 +41,8 @@ with sync_playwright() as p:
     page.wait_for_selector('.major-grid article')
     page.set_viewport_size({'width':1280,'height':800})
     for slug,field,value,expected in [
+        ('overlap','width','4','Phrase length · 4 words'),
+        ('trace','target','999','not found'),
         ('resume','skills','Python, Kubernetes','kubernetes'),
         ('split','group','Trip 2026','Trip 2026'),
         ('movies','language','Telugu','Telugu'),
@@ -55,6 +57,20 @@ with sync_playwright() as p:
         ('energy','rate','0','₹0')]:
         page.goto(base+'majors/'+slug+'/')
         page.wait_for_selector('#export')
+        if slug=='overlap':
+            assert page.locator('mark').count()>=2
+            page.select_option('#focus','0')
+            assert page.locator('#evidence details').count()==1
+            page.click('#evidence summary')
+            assert 'Source word' in page.inner_text('#evidence')
+        if slug=='trace':
+            page.click('#next')
+            assert '2 /' in page.inner_text('#step')
+            page.click('#play')
+            page.wait_for_function("document.querySelector('#seek').valueAsNumber > 2")
+            page.click('#last')
+            assert 'Search 11' in page.inner_text('#step')
+            page.select_option('#algorithm','Heap')
         if slug=='resume':
             page.fill('#draft',page.input_value('#data')+' AWS Jenkins Kubernetes')
             page.click('button.primary')
@@ -118,7 +134,7 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.set_viewport_size({'width':1300,'height':850})
-        page.goto(base+'?catalog=10#majors')
+        page.goto(base+'?catalog=11#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:

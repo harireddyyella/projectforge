@@ -10,3 +10,5 @@ import '../majors/stock/test.mjs';
 import '../majors/resume/test.mjs';
 import '../majors/split/test.mjs';
 import '../majors/movies/test.mjs';
+import '../majors/overlap/test.mjs';
+import '../majors/trace/test.mjs';

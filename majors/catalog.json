@@ -1,4 +1,6 @@
 [
+  ["overlap", "SourceLens", "Academic writing", "Compare a draft against supplied references, highlight shared wording and export passages for citation review.", "Word shingles and Jaccard similarity"],
+  ["trace", "TraceLab", "Data structures and algorithms", "Play a sorting trace, compare three algorithms and follow a binary search on the sorted output.", "Merge, heap and insertion sort"],
   ["resume", "RoleFit", "Natural language processing", "Compare two résumé drafts against a job description and inspect the evidence for each skill.", "TF-IDF and ATS practice rubric"],
   ["split", "ShareTab", "Student finance", "Track group expenses, calculate individual shares and record repayments in a shared-cost ledger.", "Integer accounting and settlement"],
   ["movies", "ReelMatch", "Recommendation systems", "Rate films, explore personalized suggestions and see which tags changed the ranking.", "Content-based recommendation"],
