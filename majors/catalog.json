@@ -1,5 +1,5 @@
 [
-  ["studio","Cutroom","AI video editing","Search video frames with CLIP, trim a clip, add titles and export your edit in the browser.","Vision and language"],
+  ["studio","Cutroom","AI video editing","Generate illustrated clips from prompts, search scenes and edit video. Realistic generation needs the local Gemini companion.","Vision and language"],
   ["query", "QueryDesk", "Database systems", "Turn structured English questions into SQL, preview results and export a runnable SQLite script.", "Natural language to SQL"],
   ["signins", "AccessWatch", "Defensive security", "Review fictional sign-in events, compare alert settings and export a ledger of manual decisions.", "Login anomaly detection"],
   ["lost", "CampusFind", "Campus services", "Log lost and found reports, rank possible matches and record verified handovers.", "Lost and found desk"],

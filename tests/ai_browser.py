@@ -51,5 +51,11 @@ with sync_playwright() as pw:
     page.locator('#matches button').last.click()
     assert float(page.input_value('#seek'))>0
     print('Passed CLIP frame search',flush=True)
+    page.fill('#idea','a metropolis with office towers and bright lights')
+    page.click('#generate')
+    page.wait_for_function("document.querySelector('#creationStatus').textContent.includes('AI theme match') || document.querySelector('#error').textContent",timeout=240000)
+    assert not page.inner_text('#error'),page.inner_text('#error')
+    assert 'city' in page.inner_text('#clip')
+    print('Passed MiniLM scene selection',flush=True)
     browser.close()
 http.shutdown()

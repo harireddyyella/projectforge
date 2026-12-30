@@ -15,3 +15,11 @@ test('center cropping and bounded frame times',()=>{
  assert.equal(sampleAt({start:1,end:7},0,6),1.5);
  assert.equal(parse('last 2 seconds',initial(8),8).start,6);
 });
+import {plan} from './generate.mjs';
+test('animated prompt planning',()=>{
+ const p=plan('Slow rainy city at night with zoom');
+ assert.equal(p.kind,'city');assert.ok(p.rain&&p.night&&p.zoom&&p.speed<1);
+ assert.equal(plan('సంక్రాంతి పండుగ').kind,'village');
+ assert.equal(plan('unknown concept'),null);
+ assert.throws(()=>plan('   '));
+});

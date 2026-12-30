@@ -16,3 +16,8 @@ Play the original animated sample, or import a browser-decodable file from 0.25 
 ## Experiment
 
 Compare manual scene annotations with the first three suggested timestamps across five clips you own. Report recall within one second and the effect of doubling the sample count. Test muted and unmuted exports, landscape and portrait dimensions, undo, unsupported commands and invalid files.
+## Prompt generation
+
+Animated mode renders original 2D landscapes and objects locally with a deterministic scene planner. Known themes use direct matches. Unfamiliar prompts use a downloaded Xenova/all-MiniLM-L6-v2 embedding model to select a close theme or decline. It does not synthesize arbitrary objects. Video is silent. Choose 3–15 seconds and 16:9 or 9:16, generate, then export.
+
+For realistic footage extract the individual ZIP and open Terminal in the studio folder. Run `python3 server.py` with Python 3.10 or later. Enter your Gemini API key only at the local hidden prompt, or provide GEMINI_API_KEY through your environment. Never commit the key. The server listens only on 127.0.0.1:8773 and opens /studio/. Choose Realistic AI. Each confirmed request sends the prompt and settings to Google's Gemini Interactions API for gemini-omni-1.2-flash. Billing and provider terms apply. Verify access before starting. No automatic retries. Check usage before retrying any timeouts. Download the original MP4 before switching clips. Stop the server with Ctrl+C. Run python3 test_server.py for mocked response tests. Documentation: https://aistudio.google.com/docs/omni

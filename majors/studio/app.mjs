@@ -1,3 +1,5 @@
+import {interpret,render} from './generate.mjs';
+let generated=null;
 import {run,stop} from '../ai.mjs';
 import {initial,validate,parse,fit,sampleAt} from './engine.mjs';
 import {scene} from './scene.mjs';
@@ -12,8 +14,9 @@ function lock(on,canCancel=false){
  for(const el of document.querySelectorAll('input,select,textarea,button'))el.disabled=on;
  $('cancel').hidden=!on||!canCancel;$('cancel').disabled=false;
  $('undo').disabled=on||!history.length;
+ if(!on)modeUI();
 }
-const raw=()=>sourceURL?video:scene(time);
+const raw=()=>sourceURL?video:generated?render(generated,time,duration):scene(time);
 function paint(){
  const src=raw(),box=fit(src.videoWidth||src.width,src.videoHeight||src.height,state.aspect);
  if(canvas.width!==box.width||canvas.height!==box.height){canvas.width=box.width;canvas.height=box.height}
@@ -95,12 +98,15 @@ async function thumbs(){
 }
 $('demo').onclick=async()=>{
  pause();if(sourceURL)URL.revokeObjectURL(sourceURL);
- sourceURL='';duration=8;key='sample';$('error').textContent='';init('Balloon valley · Sample');await thumbs();say('Sample ready.');
+ sourceURL='';generated=null;$('original').hidden=true;duration=8;key='sample';$('error').textContent='';init('Balloon valley · Sample');await thumbs();say('Sample ready.');
 };
 $('import').onclick=()=>$('file').click();
 $('file').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
- e.target.value='';pause();lock(true);$('error').textContent='';say('Reading clip…');
+ e.target.value='';await loadFile(file);
+};
+async function loadFile(file,created=false){
+ pause();lock(true);$('error').textContent='';say('Reading clip…');
  const url=URL.createObjectURL(file),v=document.createElement('video');v.preload='auto';v.playsInline=true;v.hidden=true;
  try{
   const ready=wait(v,'loadeddata');v.src=url;await ready;
@@ -110,8 +116,9 @@ $('file').onchange=async e=>{
   video.replaceWith(v);video=v;video.id='video';sourceURL=url;duration=Math.floor(v.duration*100)/100;
   key=[file.name,file.size,file.lastModified].join('-');
   video.onseeked=()=>{if(!busy&&!playing)paint()};
+  $('original').hidden=!created;if(created)$('original').href=url;
   init(file.name);await thumbs();say('Video ready. Restore a previous edit or start editing.');
- }catch(e){if(url!==sourceURL)URL.revokeObjectURL(url);fail(e);say('Import interrupted.')}finally{lock(false)}
+ }catch(e){if(url!==sourceURL)URL.revokeObjectURL(url);fail(e);say('Import interrupted.');if(created)throw e}finally{lock(false)}
 };
 function tick(start,from,finish){
  const step=()=>{
@@ -194,3 +201,44 @@ $('export').onclick=async()=>{
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&recorder?.state==='recording')$('cancel').click()});
 $('demo').click();
+
+function modeUI(){
+ const real=$('mode').value==='real',local=location.origin==='http://127.0.0.1:8773';
+ $('animationHelp').hidden=real;$('realHelp').hidden=!real;$('setup').hidden=local;
+ $('generate').disabled=real&&!local;
+ $('generate').textContent=real?'Generate with Gemini · Paid':'Generate animation ▶';
+}
+$('mode').onchange=()=>{modeUI();$('creationStatus').textContent=''};
+for(const b of document.querySelectorAll('.presets button'))b.onclick=()=>$('idea').value=b.textContent;
+function notice(text){say(text);$('creationStatus').textContent=text}
+$('create').onsubmit=async e=>{
+ e.preventDefault();
+ if(busy)return;
+ const prompt=$('idea').value.trim(),seconds=Number($('seconds').value),aspect=$('format').value;
+ const real=$('mode').value==='real';
+ if(!prompt){notice('Enter a prompt.');return}
+ if(real&&(location.origin!=='http://127.0.0.1:8773'||!confirm('Send this prompt to Google for one '+seconds+' second '+aspect+' Gemini video? API charges may apply.\n\n'+prompt)))return;
+ pause();lock(true);$('error').textContent='';
+ try{
+  if(real){
+   notice('Waiting for Gemini. Keep this window open.');
+   const res=await fetch('/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,seconds,aspect,confirmed:true})});
+   if(!res.ok)throw Error((await res.text()).slice(0,220));
+   const file=new File([await res.blob()],'Gemini.mp4',{type:'video/mp4'});
+   await loadFile(file,true);notice('Generated MP4 ready to edit.');
+  }else{
+   notice('Building scene…');
+   const next=await interpret(prompt,notice);
+   if(sourceURL)URL.revokeObjectURL(sourceURL);
+   sourceURL='';$('original').hidden=true;
+   generated=next;duration=seconds;key='scene-'+next.seed+'-'+seconds+'-'+aspect;
+   init('Generated · '+next.kind);
+   state.aspect=aspect==='9:16'?'tall':'wide';sync();await thumbs();
+   notice((next.matched?'AI theme match':'Illustrated theme')+' · '+next.kind+'. Export video to save.');
+   $('stage').scrollIntoView({block:'nearest'});
+  }
+ }catch(err){fail(err);notice(err.message||'Generation failed.')}
+ finally{lock(false)}
+ if(!$('error').textContent&&!playing)$('play').click();
+};
+modeUI();

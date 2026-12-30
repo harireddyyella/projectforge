@@ -43,7 +43,24 @@ with sync_playwright() as p:
     page.click('main a[href="#majors"]')
     page.wait_for_selector('.major-grid article')
     page.set_viewport_size({'width':1280,'height':800})
-    page.goto(base+'majors/studio/')
+    page.goto(base+'majors/studio/?create=2')
+    page.select_option('#mode','real')
+    assert page.is_visible('#setup') and not page.is_visible('#generate')
+    page.select_option('#mode','animation')
+    page.fill('#seconds','3')
+    for phrase,theme in [('Village with kites','village'),('Snowy mountain','mountains'),('Balloons at sunrise','balloon'),('Space rocket','space'),('Sailboat at sunset','ocean'),('Rainy city at night','city')]:
+        page.fill('#idea',phrase)
+        page.click('#generate')
+        page.wait_for_function("theme=>document.querySelector('#clip').textContent.endsWith(' · '+theme)",arg=theme,timeout=10000)
+        page.wait_for_function("Number(document.querySelector('#seek').value)>0.05")
+        assert not page.inner_text('#error')
+    page.click('#export')
+    page.wait_for_selector('#save:visible',timeout=15000)
+    with page.expect_download() as animation:
+        page.click('#save')
+    assert animation.value.path().stat().st_size>5000
+    print('Passed six animated themes and prompt export',flush=True)
+    page.click('#demo')
     page.fill('#command','trim 1 to 2, portrait, warm, add text "Campus"')
     page.click('#apply')
     assert page.input_value('#title')=='Campus'
