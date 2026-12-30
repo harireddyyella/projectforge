@@ -14,14 +14,14 @@ else:
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome')
     page=browser.new_page()
-    page.goto(base+'?catalog=11#majors')
+    page.goto(base+'?catalog=12#majors')
     page.wait_for_selector('.major-grid article')
-    assert page.locator('.major-grid article').count()>=16
+    assert page.locator('.major-grid article').count()>=18
     count=page.locator('.major-grid article').count()
     page.click('main a[href="#roadmap"]')
     page.wait_for_selector('.request')
     assert page.locator('.request').count()==100
-    assert page.locator('.request a[download]').count()>=7
+    assert page.locator('.request a[download]').count()>=9
     page.check('#onlyLive')
     assert page.locator('.request:visible').count()==page.locator('.request a[download]').count()
     with page.expect_download() as bundle:
@@ -41,6 +41,8 @@ with sync_playwright() as p:
     page.wait_for_selector('.major-grid article')
     page.set_viewport_size({'width':1280,'height':800})
     for slug,field,value,expected in [
+        ('sales','horizon','6','6 weeks'),
+        ('housing','area','4000','Outside the training range'),
         ('overlap','width','4','Phrase length · 4 words'),
         ('trace','target','999','not found'),
         ('resume','skills','Python, Kubernetes','kubernetes'),
@@ -57,6 +59,13 @@ with sync_playwright() as p:
         ('energy','rate','0','₹0')]:
         page.goto(base+'majors/'+slug+'/')
         page.wait_for_selector('#export')
+        if slug=='sales':
+            assert page.locator('#report details').count()==3
+            with page.expect_download() as errors:
+                page.click('#errors')
+            assert len(errors.value.path().read_text().splitlines())==13
+        if slug=='housing':
+            assert page.locator('#report tr').count()==5
         if slug=='overlap':
             assert page.locator('mark').count()>=2
             page.select_option('#focus','0')
@@ -134,7 +143,7 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.set_viewport_size({'width':1300,'height':850})
-        page.goto(base+'?catalog=11#majors')
+        page.goto(base+'?catalog=12#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:

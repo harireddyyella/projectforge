@@ -12,3 +12,5 @@ import '../majors/split/test.mjs';
 import '../majors/movies/test.mjs';
 import '../majors/overlap/test.mjs';
 import '../majors/trace/test.mjs';
+import '../majors/sales/test.mjs';
+import '../majors/housing/test.mjs';
