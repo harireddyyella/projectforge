@@ -1,4 +1,6 @@
 [
+  ["routes", "CampusWay", "Transport engineering", "Plan a shuttle route, close roads and inspect alternative paths and unreachable stops.", "Dijkstra shortest paths"],
+  ["stock", "StockLab", "Industrial engineering", "Compare reorder policies on historical demand, evaluate on held-out days and audit outstanding orders.", "Inventory simulation"],
   ["campus", "CampusGuide", "Information retrieval", "Ask questions about a campus handbook, inspect matching passages and test how often the system finds the right answer.", "BM25 ranking"],
   ["buildflow", "BuildFlow", "DevOps engineering", "Simulate a CI pipeline, identify its critical path and compare completion times under different runner limits.", "Dependency scheduling"],
   ["signal", "SignalLab", "Electronics and instrumentation", "Locate interference in sensor data, filter the signal and compare time and frequency plots before and after processing.", "FFT and FIR filtering"],
