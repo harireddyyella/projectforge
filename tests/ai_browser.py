@@ -44,5 +44,12 @@ with sync_playwright() as pw:
     page.click('#save')
     page.reload()
     assert page.locator('#history .entry').count()==1
+    page.goto(base+'studio/')
+    page.click('#search button')
+    page.wait_for_function("document.querySelector('#error').textContent || document.querySelectorAll('#matches button').length===3",timeout=400000)
+    assert not page.inner_text('#error'),page.inner_text('#error')
+    page.locator('#matches button').last.click()
+    assert float(page.input_value('#seek'))>0
+    print('Passed CLIP frame search',flush=True)
     browser.close()
 http.shutdown()

@@ -27,6 +27,8 @@ for project,*metadata in json.loads(registry.read_text()):
     files=['base.css','shared.mjs']
     if (root/'sw.js').is_file():
         files.append('desk.mjs')
+    if project=='studio':
+        files+=['ai.mjs','model.mjs']
     if project in ('pest','sentiment'):
         files+=['ai.mjs','model.mjs','README.md']
     else:
@@ -54,7 +56,7 @@ with ZipFile(site/'projectforge-live.zip','w',ZIP_DEFLATED) as archive:
 
 Run python3 -m http.server 8080 --bind 127.0.0.1 from this folder. Open http://127.0.0.1:8080/ to choose a project.
 For student guides see majors/APP/README.md or majors/README.md for FieldLens and ReviewLab.
-Those two AI labs download models on demand. Run node --test tests/*.test.mjs using Node 22.
+Those two AI labs and Cutroom download models on demand. Run node --test tests/*.test.mjs using Node 22.
 Each app stores its own work in this browser. Unpack before running. Individual ZIP links refer to the hosted site.
 """)
     for source in destination.rglob('*'):

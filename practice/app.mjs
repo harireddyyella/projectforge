@@ -1,4 +1,4 @@
-import {requests} from './roadmap.mjs?v=15';
+import {requests} from './roadmap.mjs?v=16';
 import {subjects,bank,byId,correct,shuffle,progress} from './bank.mjs';
 import {draw} from './art.mjs';
 const $=id=>document.getElementById(id);
@@ -129,7 +129,7 @@ app.addEventListener('submit',e=>{
 function go(name){if(location.hash==='#'+name)render();else location.hash=name}
 let projects=[];
 try{
-  const response=await fetch('./majors/catalog.json?v=15');
+  const response=await fetch('./majors/catalog.json?v=16');
   if(!response.ok)throw Error();
   projects=await response.json();
 }catch{$('warning').textContent='Project catalog unavailable. Reload when connected.'}
@@ -150,7 +150,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted)render()});
 render();
 
 function majors(){
-  return '<div class="section" style="margin-top:0"><h1>Final-year projects</h1><p>'+projects.length+' live applications · Run a project, download the source and try the assignment.</p><div class="actions"><a class="btn primary" href="projectforge-live.zip?v=15" download>All live source ZIP ↓</a><a class="btn" href="#roadmap">100 project requests →</a><a class="btn" href="#collection">AI references →</a></div></div><div class="major-grid">'+projects.map(([slug,name,domain,description,model],i)=>
+  return '<div class="section" style="margin-top:0"><h1>Final-year projects</h1><p>'+projects.length+' live applications · Run a project, download the source and try the assignment.</p><div class="actions"><a class="btn primary" href="projectforge-live.zip?v=16" download>All live source ZIP ↓</a><a class="btn" href="#roadmap">100 project requests →</a><a class="btn" href="#collection">AI references →</a></div></div><div class="major-grid">'+projects.map(([slug,name,domain,description,model],i)=>
     '<article class="panel"><div class="cover c'+(i%5)+'"><span>'+domain+'</span><strong>'+name+'</strong><span>'+model+'</span></div><p>'+description+'</p><div class="actions"><a class="btn primary" href="majors/'+slug+'/">Launch app ↗</a><a class="btn" href="majors/'+slug+'.zip" download>Source ZIP ↓</a></div></article>').join('')+'</div><div class="section"><h2>Student resources</h2><p>FieldLens and ReviewLab download pretrained models on first use. Use Wi-Fi and a modern browser. Saved work stays on this device.</p></div><div class="actions"><a class="btn" href="#lab">Campus Help Desk lab →</a><a class="btn" href="#practice">Subject practice →</a><a class="btn" href="https://github.com/harireddyyella/projectforge/tree/main/majors">Project documentation ↗</a></div>';
 }
 
@@ -221,7 +221,7 @@ function roadmap(){
  const names=new Map(projects.map(([slug,title])=>[slug,title]));
  const groups=['AI and machine learning','Full-stack and web','Mobile applications','Security, blockchain and cloud','IoT and data science'];
  const total=requests.filter(([,slug])=>names.has(slug)).length;
- return '<div class="section"><a href="#majors">← Live applications</a><h1>100 project requests</h1><p>'+total+' live from this list · The full archive also includes projects outside the list.</p><div class="actions"><a class="btn primary" href="projectforge-live.zip?v=15" download>All '+projects.length+' live projects · ZIP ↓</a><label><input type="checkbox" id="onlyLive"> Live only</label></div></div>'+
+ return '<div class="section"><a href="#majors">← Live applications</a><h1>100 project requests</h1><p>'+total+' live from this list · The full archive also includes projects outside the list.</p><div class="actions"><a class="btn primary" href="projectforge-live.zip?v=16" download>All '+projects.length+' live projects · ZIP ↓</a><label><input type="checkbox" id="onlyLive"> Live only</label></div></div>'+
  groups.map((g,i)=>'<section class="projectGroup panel"><h2>'+g+'</h2>'+requests.slice(i*20,i*20+20).map(([title,slug,note],j)=>{
  const live=names.has(slug);
  return '<div class="request" data-live="'+live+'"><strong>'+(20*i+j+1)+'. '+esc(title)+'</strong>'+(live?'<div class="actions"><a class="btn primary" href="majors/'+slug+'/">Open '+esc(names.get(slug))+'</a><a class="btn" href="majors/'+slug+'.zip" download>Source ZIP ↓</a></div>':'<small>'+esc(note||'Pending')+'</small>')+'</div>';

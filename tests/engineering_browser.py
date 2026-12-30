@@ -14,9 +14,9 @@ else:
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome')
     page=browser.new_page()
-    page.goto(base+'?catalog=15#majors')
+    page.goto(base+'?catalog=16#majors')
     page.wait_for_selector('.major-grid article')
-    assert page.locator('.major-grid article').count()>=25
+    assert page.locator('.major-grid article').count()>=26
     count=page.locator('.major-grid article').count()
     page.click('main a[href="#roadmap"]')
     page.wait_for_selector('.request')
@@ -43,6 +43,69 @@ with sync_playwright() as p:
     page.click('main a[href="#majors"]')
     page.wait_for_selector('.major-grid article')
     page.set_viewport_size({'width':1280,'height':800})
+    page.goto(base+'majors/studio/')
+    page.fill('#command','trim 1 to 2, portrait, warm, add text "Campus"')
+    page.click('#apply')
+    assert page.input_value('#title')=='Campus'
+    assert page.input_value('#look')=='Warm'
+    page.click('#undo')
+    assert page.input_value('#aspect')=='source'
+    page.click('#apply')
+    page.reload()
+    page.click('#restore')
+    assert page.input_value('#title')=='Campus'
+    page.click('#export')
+    page.wait_for_selector('#save:visible',timeout=15000)
+    with page.expect_download() as sample:
+        page.click('#save')
+    assert sample.value.path().stat().st_size>3000
+    page.set_input_files('#file',{'name':'campus.webm','mimeType':'video/webm','buffer':sample.value.path().read_bytes()})
+    page.wait_for_function("!document.querySelector('#export').disabled")
+    assert page.inner_text('#clip')=='campus.webm',page.inner_text('#error')
+    assert page.locator('video').evaluate('v=>v.videoHeight>v.videoWidth')
+    assert 0.4<float(page.input_value('#end'))<2.6
+    # Generate a local test file with a silent audio track.
+    import base64
+    fixture=page.evaluate("""async()=>{
+        const c=document.createElement('canvas'); c.width=320;c.height=180;
+        const ctx=c.getContext('2d'),stream=c.captureStream(20),ac=new AudioContext();
+        await ac.resume();
+        const source=ac.createConstantSource(),out=ac.createMediaStreamDestination();
+        source.offset.value=0; source.connect(out);source.start();
+        stream.addTrack(out.stream.getAudioTracks()[0]);
+        const rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp8,opus'}),chunks=[];
+        rec.ondataavailable=e=>chunks.push(e.data);
+        const done=new Promise(r=>rec.onstop=r);
+        rec.start();
+        for(let i=0;i<38;i++){ctx.fillStyle=i%2?'blue':'red';ctx.fillRect(0,0,320,180);await new Promise(r=>setTimeout(r,50))}
+        rec.stop();await done;await ac.close();
+        const f=new FileReader(),ready=new Promise(r=>f.onload=()=>r(f.result));f.readAsDataURL(new Blob(chunks));return ready;
+    }""")
+    page.set_input_files('#file',{'name':'audio.webm','mimeType':'video/webm','buffer':base64.b64decode(fixture.split(',')[1])})
+    page.wait_for_function("!document.querySelector('#export').disabled")
+    assert page.inner_text('#clip')=='audio.webm',page.inner_text('#error')
+    page.fill('#command','first 1 seconds, square')
+    page.click('#apply')
+    page.click('#export')
+    page.wait_for_selector('#save:visible',timeout=15000)
+    with page.expect_download() as result:
+        page.click('#save')
+    content=result.value.path().read_bytes()
+    assert b'A_OPUS' in content and b'V_VP8' in content
+    page.check('#mute')
+    page.click('#export')
+    page.wait_for_selector('#save:visible',timeout=15000)
+    with page.expect_download() as silent:
+        page.click('#save')
+    assert b'A_OPUS' not in silent.value.path().read_bytes()
+    page.set_viewport_size({'width':390,'height':844})
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.goto(base+'?catalog=16#majors')
+    with page.expect_download() as kit:
+        page.locator('a[href="majors/studio.zip"]').click()
+    with ZipFile(kit.value.path()) as z:
+        assert z.testzip() is None and any(n.endswith('/model.mjs') for n in z.namelist())
+    print('Passed Cutroom import, title, restore, crop and exports with and without audio',flush=True)
     for slug in ('lost','canteen','grocery','library','laundry'):
         page.set_viewport_size({'width':390,'height':844})
         page.goto(base+'majors/'+slug+'/')
@@ -125,7 +188,7 @@ with sync_playwright() as p:
                 page.get_by_text('#3 · Booked').wait_for()
         finally:
             page.context.set_offline(False)
-        page.goto(base+'?catalog=15#majors')
+        page.goto(base+'?catalog=16#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:
@@ -255,7 +318,7 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.set_viewport_size({'width':1300,'height':850})
-        page.goto(base+'?catalog=15#majors')
+        page.goto(base+'?catalog=16#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:
