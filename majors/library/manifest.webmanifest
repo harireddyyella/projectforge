@@ -1,0 +1,16 @@
+{
+  "name": "ShelfDesk",
+  "short_name": "ShelfDesk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#125849",
+  "background_color": "#f4f6fb",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

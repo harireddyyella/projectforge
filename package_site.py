@@ -25,6 +25,8 @@ for project,*metadata in json.loads(registry.read_text()):
     seen.add(project)
     root=Path('majors')/project
     files=['base.css','shared.mjs']
+    if project in ('library','laundry'):
+        files.append('desk.mjs')
     if project in ('pest','sentiment'):
         files+=['ai.mjs','model.mjs','README.md']
     else:

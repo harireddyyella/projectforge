@@ -14,14 +14,14 @@ else:
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome')
     page=browser.new_page()
-    page.goto(base+'?catalog=12#majors')
+    page.goto(base+'?catalog=13#majors')
     page.wait_for_selector('.major-grid article')
-    assert page.locator('.major-grid article').count()>=18
+    assert page.locator('.major-grid article').count()>=20
     count=page.locator('.major-grid article').count()
     page.click('main a[href="#roadmap"]')
     page.wait_for_selector('.request')
     assert page.locator('.request').count()==100
-    assert page.locator('.request a[download]').count()>=9
+    assert page.locator('.request a[download]').count()>=11
     page.check('#onlyLive')
     assert page.locator('.request:visible').count()==page.locator('.request a[download]').count()
     with page.expect_download() as bundle:
@@ -39,6 +39,57 @@ with sync_playwright() as p:
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.click('main a[href="#majors"]')
     page.wait_for_selector('.major-grid article')
+    page.set_viewport_size({'width':1280,'height':800})
+    for slug in ('library','laundry'):
+        page.set_viewport_size({'width':390,'height':844})
+        page.goto(base+'majors/'+slug+'/')
+        page.wait_for_selector('#metrics strong')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        if slug=='library':
+            page.fill('#copy','X99')
+            page.fill('#title','Compiler Design')
+            page.click('#add button')
+            page.click('[data-id="X99"][data-action="issue"]')
+            page.wait_for_selector('[data-id="X99"][data-action="hold"]')
+            page.fill('#member','S03')
+            page.click('[data-id="X99"][data-action="hold"]')
+            page.get_by_text('Hold queue · S03').wait_for()
+            page.click('[data-id="X99"][data-action="renew"]')
+            page.wait_for_selector('#error:not(:empty)')
+            page.click('[data-id="X99"][data-action="return"]')
+            page.get_by_text('Reserved for S03').wait_for()
+        else:
+            page.click('[data-ticket="1"]')
+            page.get_by_text('#1 · Cancelled').wait_for()
+            page.fill('#resident','R102')
+            page.get_by_text('#2 · Booked').wait_for()
+            page.click('[data-machine="B"][data-hour="9"]')
+            page.wait_for_selector('#error:not(:empty)')
+            page.click('[data-machine="C"][data-hour="12"]')
+            page.get_by_text('#3 · Booked').wait_for()
+        with page.expect_download() as report:
+            page.click('#export')
+        assert report.value.path().stat().st_size>50
+        page.wait_for_function('navigator.serviceWorker.controller !== null',timeout=15000)
+        page.context.set_offline(True)
+        try:
+            page.reload()
+            page.wait_for_selector('#metrics strong',timeout=8000)
+            if slug=='library':
+                page.get_by_text('Reserved for S03').wait_for()
+            else:
+                page.fill('#resident','R102')
+                page.get_by_text('#3 · Booked').wait_for()
+        finally:
+            page.context.set_offline(False)
+        page.goto(base+'?catalog=13#majors')
+        with page.expect_download() as dl:
+            page.locator(f'a[href="majors/{slug}.zip"]').click()
+        with ZipFile(dl.value.path()) as z:
+            assert z.testzip() is None
+            for suffix in ('/desk.mjs','/sw.js','/README.md','/test.mjs'):
+                assert any(n.endswith(suffix) for n in z.namelist())
+        print('Passed offline workflow',slug,flush=True)
     page.set_viewport_size({'width':1280,'height':800})
     for slug,field,value,expected in [
         ('sales','horizon','6','6 weeks'),
@@ -143,7 +194,7 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.set_viewport_size({'width':1300,'height':850})
-        page.goto(base+'?catalog=12#majors')
+        page.goto(base+'?catalog=13#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:

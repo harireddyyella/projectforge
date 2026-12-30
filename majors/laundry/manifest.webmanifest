@@ -1,0 +1,16 @@
+{
+  "name": "WashQueue",
+  "short_name": "WashQueue",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#204bab",
+  "background_color": "#f4f6fb",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,4 +1,6 @@
 [
+  ["library", "ShelfDesk", "Library management", "Register copies, check books out, track overdue loans and manage first-in-first-out reservations.", "Circulation desk"],
+  ["laundry", "WashQueue", "Hostel services", "Reserve laundry machines, join waiting lists and reassign released slots in queue order.", "Laundry schedule"],
   ["sales", "SalesScope", "Retail analytics", "Forecast weekly demand and revenue for multiple products and compare four models on later sales.", "Rolling forecast evaluation"],
   ["housing", "HomeFit", "Regression analysis", "Train a ridge regression model, compare errors against a baseline and inspect the contribution of each property feature.", "Regularized linear regression"],
   ["overlap", "SourceLens", "Academic writing", "Compare a draft against supplied references, highlight shared wording and export passages for citation review.", "Word shingles and Jaccard similarity"],
