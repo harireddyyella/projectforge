@@ -14,15 +14,15 @@ else:
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome')
     page=browser.new_page()
-    page.goto(base+'?catalog=14#majors')
+    page.goto(base+'?catalog=15#majors')
     page.wait_for_selector('.major-grid article')
-    assert page.locator('.major-grid article').count()>=23
+    assert page.locator('.major-grid article').count()>=25
     count=page.locator('.major-grid article').count()
     page.click('main a[href="#roadmap"]')
     page.wait_for_selector('.request')
     assert page.locator('.request').count()==100
-    assert page.locator('.request a[download]').count()>=14
-    for number,slug in [(43,'lost'),(49,'canteen'),(52,'grocery')]:
+    assert page.locator('.request a[download]').count()>=16
+    for number,slug in [(100,'query'),(77,'signins'),(43,'lost'),(49,'canteen'),(52,'grocery')]:
         row=page.locator('.request').nth(number-1)
         assert row.locator('a[download]').get_attribute('href')==f'majors/{slug}.zip'
     page.check('#onlyLive')
@@ -125,7 +125,7 @@ with sync_playwright() as p:
                 page.get_by_text('#3 · Booked').wait_for()
         finally:
             page.context.set_offline(False)
-        page.goto(base+'?catalog=14#majors')
+        page.goto(base+'?catalog=15#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:
@@ -135,6 +135,8 @@ with sync_playwright() as p:
         print('Passed offline workflow',slug,flush=True)
     page.set_viewport_size({'width':1280,'height':800})
     for slug,field,value,expected in [
+        ('query','query','Top 2 by marks','LIMIT 2'),
+        ('signins','threshold','4','Missed 1'),
         ('sales','horizon','6','6 weeks'),
         ('housing','area','4000','Outside the training range'),
         ('overlap','width','4','Phrase length · 4 words'),
@@ -153,6 +155,22 @@ with sync_playwright() as p:
         ('energy','rate','0','₹0')]:
         page.goto(base+'majors/'+slug+'/')
         page.wait_for_selector('#export')
+        if slug=='query':
+            import sqlite3
+            with page.expect_download() as script:
+                page.click('#script')
+            ddl,select=script.value.path().read_text().rsplit('SELECT ',1)
+            db=sqlite3.connect(':memory:')
+            db.executescript(ddl)
+            assert db.execute('SELECT '+select).fetchall()==[('CSE',91),('ECE',86),('EEE',82)]
+            db.close()
+            page.select_option('#examples','Count by branch')
+            assert 'COUNT(*)' in page.inner_text('#report')
+        if slug=='signins':
+            page.locator('#queue select').first.select_option('Investigate')
+            page.reload()
+            page.wait_for_selector('#queue select')
+            assert page.locator('#queue select').first.input_value()=='Investigate'
         if slug=='sales':
             assert page.locator('#report details').count()==3
             with page.expect_download() as errors:
@@ -237,7 +255,7 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.set_viewport_size({'width':1300,'height':850})
-        page.goto(base+'?catalog=14#majors')
+        page.goto(base+'?catalog=15#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:

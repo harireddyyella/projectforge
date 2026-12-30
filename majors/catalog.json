@@ -1,4 +1,6 @@
 [
+  ["query", "QueryDesk", "Database systems", "Turn structured English questions into SQL, preview results and export a runnable SQLite script.", "Natural language to SQL"],
+  ["signins", "AccessWatch", "Defensive security", "Review fictional sign-in events, compare alert settings and export a ledger of manual decisions.", "Login anomaly detection"],
   ["lost", "CampusFind", "Campus services", "Log lost and found reports, rank possible matches and record verified handovers.", "Lost and found desk"],
   ["canteen", "MealSlot", "Campus dining", "Reserve meal portions, manage pickup windows and track tickets through a simulated kitchen.", "Canteen pre-orders"],
   ["grocery", "PantryPlan", "Personal productivity", "Calculate low-cost pack combinations, check a shopping budget and update pantry stock from purchases.", "Grocery planner"],

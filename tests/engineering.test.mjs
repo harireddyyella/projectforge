@@ -19,3 +19,5 @@ import '../majors/laundry/test.mjs';
 import '../majors/lost/test.mjs';
 import '../majors/canteen/test.mjs';
 import '../majors/grocery/test.mjs';
+import '../majors/query/test.mjs';
+import '../majors/signins/test.mjs';

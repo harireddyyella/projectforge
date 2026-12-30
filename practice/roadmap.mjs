@@ -75,7 +75,7 @@ export const requests=[
 ["Distributed File Storage System","",""],
 ["One-Click CI/CD Deployment Pipeline","",""],
 ["Website Uptime & Alert Dashboard","",""],
-["Login Anomaly Detection System","",""],
+["Login Anomaly Detection System","signins",""],
 ["Image Steganography Tool","",""],
 ["Plagiarism Detection System","overlap",""],
 ["AI Code Review & Error Explainer","",""],
@@ -98,5 +98,5 @@ export const requests=[
 ["Music Recommendation System","",""],
 ["College Timetable Generator","timetable",""],
 ["DSA Algorithm Visualizer","trace",""],
-["Natural Language to SQL Assistant","",""]
+["Natural Language to SQL Assistant","query",""]
 ];
