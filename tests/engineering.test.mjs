@@ -22,3 +22,6 @@ import '../majors/grocery/test.mjs';
 import '../majors/query/test.mjs';
 import '../majors/signins/test.mjs';
 import '../majors/studio/test.mjs';
+
+import '../majors/expenses/test.mjs';
+import '../majors/grants/test.mjs';

@@ -1,0 +1,16 @@
+{
+  "name": "PocketLedger",
+  "short_name": "PocketLedger",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#16584e",
+  "background_color": "#f4f6fb",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

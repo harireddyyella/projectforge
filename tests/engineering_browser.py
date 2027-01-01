@@ -14,15 +14,15 @@ else:
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome')
     page=browser.new_page()
-    page.goto(base+'?catalog=16#majors')
+    page.goto(base+'?catalog=18#majors')
     page.wait_for_selector('.major-grid article')
-    assert page.locator('.major-grid article').count()>=26
+    assert page.locator('.major-grid article').count()>=28
     count=page.locator('.major-grid article').count()
     page.click('main a[href="#roadmap"]')
     page.wait_for_selector('.request')
     assert page.locator('.request').count()==100
-    assert page.locator('.request a[download]').count()>=16
-    for number,slug in [(100,'query'),(77,'signins'),(43,'lost'),(49,'canteen'),(52,'grocery')]:
+    assert page.locator('.request a[download]').count()>=18
+    for number,slug in [(50,'expenses'),(57,'grants'),(100,'query'),(77,'signins'),(43,'lost'),(49,'canteen'),(52,'grocery')]:
         row=page.locator('.request').nth(number-1)
         assert row.locator('a[download]').get_attribute('href')==f'majors/{slug}.zip'
     page.check('#onlyLive')
@@ -117,18 +117,44 @@ with sync_playwright() as p:
     assert b'A_OPUS' not in silent.value.path().read_bytes()
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-    page.goto(base+'?catalog=16#majors')
+    page.goto(base+'?catalog=18#majors')
     with page.expect_download() as kit:
         page.locator('a[href="majors/studio.zip"]').click()
     with ZipFile(kit.value.path()) as z:
         assert z.testzip() is None and any(n.endswith('/model.mjs') for n in z.namelist())
     print('Passed Cutroom import, title, restore, crop and exports with and without audio',flush=True)
-    for slug in ('lost','canteen','grocery','library','laundry'):
+    for slug in ('expenses','grants','lost','canteen','grocery','library','laundry'):
         page.set_viewport_size({'width':390,'height':844})
         page.goto(base+'majors/'+slug+'/')
         page.wait_for_selector('#metrics strong')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-        if slug=='lost':
+        if slug=='expenses':
+            page.select_option('#category','Travel')
+            page.fill('#memo','Bus pass')
+            page.fill('#value','37.95')
+            page.click('#transaction button')
+            page.get_by_text('Bus pass',exact=True).wait_for()
+            page.select_option('#bucket','Travel')
+            page.fill('#limit','30')
+            page.click('#budget button.primary')
+            page.get_by_text('Over by ₹7.95').wait_for()
+            page.click('[data-id="4"]')
+            page.wait_for_selector('[data-id="4"][data-void="true"]')
+            assert 'Over by' not in page.inner_text('#chart')
+            page.click('[data-id="4"]')
+            page.get_by_text('Over by ₹7.95').wait_for()
+        elif slug=='grants':
+            page.select_option('#view','Matches')
+            assert page.locator('#cards article').count()==2
+            page.click('[data-id="1"][data-kind="submit"]')
+            page.wait_for_selector('#error:not(:empty)')
+            page.check('[data-award="1"][data-index="0"]')
+            page.get_by_text('Documents ready · 1/2').wait_for()
+            page.check('[data-award="1"][data-index="1"]')
+            page.get_by_text('Documents ready · 2/2').wait_for()
+            page.click('[data-id="1"][data-kind="submit"]')
+            page.get_by_text('Reopen',exact=True).wait_for()
+        elif slug=='lost':
             page.click('[data-kind="Rejected"]')
             page.click('#audit summary')
             page.click('[data-undo="0"]')
@@ -191,7 +217,12 @@ with sync_playwright() as p:
         try:
             page.reload()
             page.wait_for_selector('#metrics strong',timeout=8000)
-            if slug=='lost':
+            if slug=='expenses':
+                page.get_by_text('Over by ₹7.95').wait_for()
+            elif slug=='grants':
+                page.select_option('#view','Submitted')
+                page.get_by_text('Sample · Computing Fellowship').wait_for()
+            elif slug=='lost':
                 page.get_by_text('All reports',exact=True).click()
                 page.get_by_text('Lost #5 Blue umbrella',exact=False).wait_for()
             elif slug=='canteen':
@@ -205,7 +236,7 @@ with sync_playwright() as p:
                 page.get_by_text('#3 · Booked').wait_for()
         finally:
             page.context.set_offline(False)
-        page.goto(base+'?catalog=16#majors')
+        page.goto(base+'?catalog=18#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:
@@ -335,7 +366,7 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.set_viewport_size({'width':1300,'height':850})
-        page.goto(base+'?catalog=16#majors')
+        page.goto(base+'?catalog=18#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:
