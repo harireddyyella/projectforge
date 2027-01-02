@@ -49,3 +49,7 @@ import '../majors/airlog/test.mjs';
 import '../majors/binwatch/test.mjs';
 import '../majors/gpslog/test.mjs';
 import '../majors/rfidlog/test.mjs';
+import '../majors/cardlab/test.mjs';
+import '../majors/upilab/test.mjs';
+import '../majors/retention/test.mjs';
+import '../majors/pricepath/test.mjs';

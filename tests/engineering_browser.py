@@ -14,15 +14,15 @@ else:
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome')
     page=browser.new_page()
-    page.goto(base+'?catalog=24#majors')
+    page.goto(base+'?catalog=25#majors')
     page.wait_for_selector('.major-grid article')
-    assert page.locator('.major-grid article').count()>=51
+    assert page.locator('.major-grid article').count()>=55
     count=page.locator('.major-grid article').count()
     page.click('main a[href="#roadmap"]')
     page.wait_for_selector('.request')
     assert page.locator('.request').count()==100
-    assert page.locator('.request a[download]').count()>=41
-    for number,slug in [(59,'waterlog'),(82,'meterlog'),(83,'airlog'),(87,'binwatch'),(88,'gpslog'),(89,'rfidlog'),(23,'paircode'),(32,'noterelay'),(38,'pairchat'),(64,'filepass'),(65,'lockbox'),(67,'keydesk'),(21,'drives'),(22,'mentors'),(24,'lessons'),(27,'parking'),(30,'hostel'),(51,'fitness'),(14,'scores'),(97,'mix'),(58,'collection'),(81,'irrigation'),(94,'harvest'),(50,'expenses'),(57,'grants'),(100,'query'),(77,'signins'),(43,'lost'),(49,'canteen'),(52,'grocery')]:
+    assert page.locator('.request a[download]').count()>=45
+    for number,slug in [(8,'cardlab'),(9,'upilab'),(15,'retention'),(92,'pricepath'),(59,'waterlog'),(82,'meterlog'),(83,'airlog'),(87,'binwatch'),(88,'gpslog'),(89,'rfidlog'),(23,'paircode'),(32,'noterelay'),(38,'pairchat'),(64,'filepass'),(65,'lockbox'),(67,'keydesk'),(21,'drives'),(22,'mentors'),(24,'lessons'),(27,'parking'),(30,'hostel'),(51,'fitness'),(14,'scores'),(97,'mix'),(58,'collection'),(81,'irrigation'),(94,'harvest'),(50,'expenses'),(57,'grants'),(100,'query'),(77,'signins'),(43,'lost'),(49,'canteen'),(52,'grocery')]:
         row=page.locator('.request').nth(number-1)
         assert row.locator('a[download]').get_attribute('href')==f'majors/{slug}.zip'
     page.check('#onlyLive')
@@ -127,7 +127,7 @@ with sync_playwright() as p:
                     trigger.click()
                 assert restored.value.path().read_bytes()==data
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-        page.goto(base+'?catalog=24#majors')
+        page.goto(base+'?catalog=25#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:
@@ -208,7 +208,7 @@ with sync_playwright() as p:
     assert b'A_OPUS' not in silent.value.path().read_bytes()
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-    page.goto(base+'?catalog=24#majors')
+    page.goto(base+'?catalog=25#majors')
     with page.expect_download() as kit:
         page.locator('a[href="majors/studio.zip"]').click()
     with ZipFile(kit.value.path()) as z:
@@ -270,7 +270,7 @@ with sync_playwright() as p:
         with page.expect_download() as data:
             page.click('#export')
         assert data.value.path().stat().st_size>30
-        page.goto(base+'?catalog=24#majors')
+        page.goto(base+'?catalog=25#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:
@@ -389,7 +389,7 @@ with sync_playwright() as p:
                 page.get_by_text('#3 · Booked').wait_for()
         finally:
             page.context.set_offline(False)
-        page.goto(base+'?catalog=24#majors')
+        page.goto(base+'?catalog=25#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:
@@ -399,6 +399,10 @@ with sync_playwright() as p:
         print('Passed offline workflow',slug,flush=True)
     page.set_viewport_size({'width':1280,'height':800})
     for slug,field,value,expected in [
+        ('cardlab','a','70','Review cutoff 70%'),
+        ('upilab','a','80','Review cutoff 80%'),
+        ('retention','a','60','Review cutoff 60%'),
+        ('pricepath','a','4','Lookback 4'),
         ('waterlog','a','5','pH range 5'),
         ('meterlog','a','15','Threshold 15%'),
         ('airlog','a','45','Threshold 45'),
@@ -550,7 +554,7 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.set_viewport_size({'width':1300,'height':850})
-        page.goto(base+'?catalog=24#majors')
+        page.goto(base+'?catalog=25#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:

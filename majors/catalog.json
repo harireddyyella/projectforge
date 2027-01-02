@@ -1,4 +1,8 @@
 [
+  ["cardlab","CardLab","Card fraud detection","Train a card transaction classifier and inspect the biggest contributors to a review flag.","Logistic regression"],
+  ["upilab","Transfer Lab","UPI fraud detection","Compare a practice transfer with labeled historical examples and inspect risk signals.","Bayesian classification"],
+  ["retention","StudyBridge","Student dropout risk","Explore similarities between fictional attendance histories and past course withdrawals.","Neighbour voting"],
+  ["pricepath","PricePath","Stock market prediction","Backtest next-session price estimates against a last-price baseline.","Walk-forward regression"],
   ["waterlog","WaterLog","Water quality monitoring","Compare water sensor readings across sampling sites and flag deviations from your lab limits.","Range checks"],
   ["meterlog","GridBalance","Energy meter monitoring","Reconcile feeder and downstream meter totals and investigate persistent discrepancies.","Loss detection"],
   ["airlog","AirWindow","Air quality monitoring","Review fine particle readings, rolling averages and pollution spikes.","Rolling averages"],
