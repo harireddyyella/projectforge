@@ -34,3 +34,6 @@ import '../majors/collection/test.mjs';
 import '../majors/parking/test.mjs';
 import '../majors/hostel/test.mjs';
 import '../majors/fitness/test.mjs';
+import '../majors/drives/test.mjs';
+import '../majors/mentors/test.mjs';
+import '../majors/lessons/test.mjs';

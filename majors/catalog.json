@@ -1,4 +1,7 @@
 [
+  ["drives","Placement Desk","Campus placements","Create drives, check branch and CGPA eligibility and track practice applications.","Eligibility rules"],
+  ["mentors","Mentor Map","Alumni mentorship","Build an alumni directory, match skills and manage mentorship requests.","Skill matching"],
+  ["lessons","Revision Lab","E-learning and quizzes","Write mini lessons, test your knowledge and retry missed questions.","Retrieval practice"],
   ["parking","ParkGrid","Campus parking","Find a free bay, reserve a time window and cancel bookings.","Interval scheduling"],
   ["hostel","HallDesk","Hostel complaints","Register rooms, report maintenance issues and track repairs through resolution.","Ticket workflow"],
   ["fitness","MoveLog","Fitness tracking","Log activities, set a weekly minutes goal and compare weeks.","Activity analytics"],
