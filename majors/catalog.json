@@ -1,4 +1,7 @@
 [
+  ["scores","ScoreLab","Machine learning","Estimate an exam score from similar practice records.","Nearest neighbours"],
+  ["mix","MixMap","Recommendation systems","Build a playlist from the characteristics of a favourite track.","Content similarity"],
+  ["collection","BinRoute","Smart waste management","Plan a pickup route using bin fill levels and truck capacity.","Route optimisation"],
   ["irrigation","AquaShift","IoT simulation","Schedule irrigation across zones with limited water and pump time.","Water balance"],
   ["harvest","YieldTree","Agricultural data science","Predict crop yield and compare a regression tree with a simple baseline.","Regression trees"],
   ["expenses","PocketLedger","Student finance","Set monthly category limits, record income and expenses, compare months and audit corrections.","Monthly expense manager"],

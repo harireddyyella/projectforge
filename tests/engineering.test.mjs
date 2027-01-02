@@ -28,3 +28,6 @@ import '../majors/grants/test.mjs';
 
 import '../majors/irrigation/test.mjs';
 import '../majors/harvest/test.mjs';
+import '../majors/scores/test.mjs';
+import '../majors/mix/test.mjs';
+import '../majors/collection/test.mjs';
