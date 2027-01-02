@@ -53,3 +53,8 @@ import '../majors/cardlab/test.mjs';
 import '../majors/upilab/test.mjs';
 import '../majors/retention/test.mjs';
 import '../majors/pricepath/test.mjs';
+import '../majors/servicehub/test.mjs';
+import '../majors/internhub/test.mjs';
+import '../majors/vendorhub/test.mjs';
+import '../majors/mealrelay/test.mjs';
+import '../majors/civicdesk/test.mjs';

@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vendor Hub · Multi-vendor marketplace</title><link rel="stylesheet" href="../base.css">
+<style>body{--accent:#6a3587}.entry{overflow-wrap:anywhere}form+form{margin-top:14px}aside{min-width:0}#error{color:#a22;font-weight:bold}.free,.busy{display:inline-block;margin:4px;padding:10px;border-radius:8px;background:#dcf7ea;color:#12593d}.busy{background:#fde5d8;color:#853318}button{margin:4px 4px 4px 0}input,select{max-width:100%}#map{margin-bottom:18px}#notice{color:#12593d}#history,#receipts{overflow-wrap:anywhere}aside section{margin-bottom:12px}</style></head>
+<body><header><a href="../../#roadmap">← ProjectForge</a><strong>Vendor Hub · Stock and fulfilment</strong></header>
+<main><h1>Multi-vendor marketplace</h1><p>Compare listings, build a cart and split orders by seller at checkout. Single-browser practice with fictional details. You play both sides. No accounts, payments, messages or public reports leave the browser.</p>
+<div id="metrics"></div><p role="alert" id="error"></p><p role="status" id="notice"></p>
+<div class="layout"><aside><section><h2>Add to cart details</h2><div id="actor"></div><small>Fill in the details here, then choose Add to cart on a record.</small></section><form id="form"><h2>New listing</h2><div id="fields"></div><button class="primary" id="submit">Add record</button></form></aside>
+<section><h2>Stock and fulfilment</h2><label>Search records<input id="search"></label><div id="receipts"></div><div id="records"></div><button id="export">Export all records · CSV</button></section></div><details><summary>Recent activity</summary><div id="history"></div></details>
+<details><summary>Student lab</summary><p>Add items from two sellers. Check low-stock behaviour and reconcile subtotals with the checkout total.</p></details></main><script type="module" src="app.mjs"></script></body></html>

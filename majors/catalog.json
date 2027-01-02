@@ -1,4 +1,9 @@
 [
+  ["servicehub","Service Hub","Local service marketplace","Compare providers, book a time slot, complete the job and rate service.","Service bookings"],
+  ["internhub","Intern Hub","Internship marketplace","Post opportunities, compare skill overlap and manage internship offers.","Applicant matching"],
+  ["vendorhub","Vendor Hub","Multi-vendor marketplace","Compare listings, build a cart and split orders by seller at checkout.","Stock and fulfilment"],
+  ["mealrelay","Meal Relay","Food donation coordination","List surplus portions, reserve quantities and record collections before the deadline.","Pickup coordination"],
+  ["civicdesk","Civic Desk","Public grievance reporting","Log issues, assign a team, record a resolution and reopen unresolved reports.","Case tracking"],
   ["cardlab","CardLab","Card fraud detection","Train a card transaction classifier and inspect the biggest contributors to a review flag.","Logistic regression"],
   ["upilab","Transfer Lab","UPI fraud detection","Compare a practice transfer with labeled historical examples and inspect risk signals.","Bayesian classification"],
   ["retention","StudyBridge","Student dropout risk","Explore similarities between fictional attendance histories and past course withdrawals.","Neighbour voting"],
