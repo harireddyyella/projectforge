@@ -1,4 +1,7 @@
 [
+  ["parking","ParkGrid","Campus parking","Find a free bay, reserve a time window and cancel bookings.","Interval scheduling"],
+  ["hostel","HallDesk","Hostel complaints","Register rooms, report maintenance issues and track repairs through resolution.","Ticket workflow"],
+  ["fitness","MoveLog","Fitness tracking","Log activities, set a weekly minutes goal and compare weeks.","Activity analytics"],
   ["scores","ScoreLab","Machine learning","Estimate an exam score from similar practice records.","Nearest neighbours"],
   ["mix","MixMap","Recommendation systems","Build a playlist from the characteristics of a favourite track.","Content similarity"],
   ["collection","BinRoute","Smart waste management","Plan a pickup route using bin fill levels and truck capacity.","Route optimisation"],
