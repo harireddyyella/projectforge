@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RouteTrace · GPS telemetry</title><link rel="stylesheet" href="../base.css"><style>h2{overflow-wrap:anywhere}.stats strong{overflow-wrap:anywhere}</style></head>
+<body style="--accent:#3345a2"><header><a href="../../#roadmap">← ProjectForge</a><strong>RouteTrace · Sensor logs</strong></header>
+<main><h1>GPS vehicle tracking</h1><p>Replay a vehicle trail, measure distance and check time outside a depot radius. Use fictional coordinates or logs you have permission to process. The browser saves submitted inputs.</p>
+<div class="layout planner"><form id="inputs"><h2>GPS telemetry</h2>
+<label>Depot radius (km)<input id="a" name="a" type="number" step="any" required></label>
+<label>Depot latitude<input id="b" name="b" type="number" step="any" required></label>
+<label>Depot longitude<input id="c" name="c" type="number" step="any" required></label>
+<p class="note">Use a rolling log of 2–1,000 rows with whole time values. Watch a local file in supported desktop browsers or import manually. No hardware included.</p>
+<button class="primary">Analyse readings</button><button type="button" id="sample">Load sample</button>
+<button type="button" id="watch" hidden>Watch CSV</button><button id="stop" type="button" hidden disabled>Stop</button>
+<p id="live"></p><p role="status" id="notice"></p><p role="alert" id="error"></p>
+<label>Elapsed seconds, latitude, longitude<textarea id="data" name="data" rows="9" required></textarea></label>
+<label>Import plain CSV without a header<input id="file" type="file" accept=".txt,.csv"></label><p class="note">Successful runs save your inputs in this browser.</p></form>
+<section id="report" aria-label="Results"></section></div>
+<details><summary>How it works</summary><p>Haversine distance on a spherical Earth estimates segment lengths. Calculate speed from time differences and flag depot boundary transitions. Outside time assumes each reading holds until the next observation.</p></details>
+<details><summary>Final-year assignment</summary><p>Move the depot and count crossings while checking total distance remains constant.</p></details></main><script type="module" src="app.mjs"></script></body></html>
