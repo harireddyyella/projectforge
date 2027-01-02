@@ -58,3 +58,5 @@ import '../majors/internhub/test.mjs';
 import '../majors/vendorhub/test.mjs';
 import '../majors/mealrelay/test.mjs';
 import '../majors/civicdesk/test.mjs';
+import '../majors/eventgate/test.mjs';
+import '../majors/classscan/test.mjs';

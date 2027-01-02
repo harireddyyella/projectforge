@@ -14,15 +14,15 @@ else:
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome')
     page=browser.new_page()
-    page.goto(base+'?catalog=26#majors')
+    page.goto(base+'?catalog=27#majors')
     page.wait_for_selector('.major-grid article')
-    assert page.locator('.major-grid article').count()>=60
+    assert page.locator('.major-grid article').count()>=62
     count=page.locator('.major-grid article').count()
     page.click('main a[href="#roadmap"]')
     page.wait_for_selector('.request')
     assert page.locator('.request').count()==100
-    assert page.locator('.request a[download]').count()>=50
-    for number,slug in [(33,'servicehub'),(34,'internhub'),(35,'vendorhub'),(46,'mealrelay'),(54,'civicdesk'),(8,'cardlab'),(9,'upilab'),(15,'retention'),(92,'pricepath'),(59,'waterlog'),(82,'meterlog'),(83,'airlog'),(87,'binwatch'),(88,'gpslog'),(89,'rfidlog'),(23,'paircode'),(32,'noterelay'),(38,'pairchat'),(64,'filepass'),(65,'lockbox'),(67,'keydesk'),(21,'drives'),(22,'mentors'),(24,'lessons'),(27,'parking'),(30,'hostel'),(51,'fitness'),(14,'scores'),(97,'mix'),(58,'collection'),(81,'irrigation'),(94,'harvest'),(50,'expenses'),(57,'grants'),(100,'query'),(77,'signins'),(43,'lost'),(49,'canteen'),(52,'grocery')]:
+    assert page.locator('.request a[download]').count()>=52
+    for number,slug in [(31,'eventgate'),(41,'classscan'),(33,'servicehub'),(34,'internhub'),(35,'vendorhub'),(46,'mealrelay'),(54,'civicdesk'),(8,'cardlab'),(9,'upilab'),(15,'retention'),(92,'pricepath'),(59,'waterlog'),(82,'meterlog'),(83,'airlog'),(87,'binwatch'),(88,'gpslog'),(89,'rfidlog'),(23,'paircode'),(32,'noterelay'),(38,'pairchat'),(64,'filepass'),(65,'lockbox'),(67,'keydesk'),(21,'drives'),(22,'mentors'),(24,'lessons'),(27,'parking'),(30,'hostel'),(51,'fitness'),(14,'scores'),(97,'mix'),(58,'collection'),(81,'irrigation'),(94,'harvest'),(50,'expenses'),(57,'grants'),(100,'query'),(77,'signins'),(43,'lost'),(49,'canteen'),(52,'grocery')]:
         row=page.locator('.request').nth(number-1)
         assert row.locator('a[download]').get_attribute('href')==f'majors/{slug}.zip'
     page.check('#onlyLive')
@@ -43,6 +43,47 @@ with sync_playwright() as p:
     page.click('main a[href="#majors"]')
     page.wait_for_selector('.major-grid article')
     page.set_viewport_size({'width':1280,'height':800})
+    for slug in ('eventgate','classscan'):
+        page.set_viewport_size({'width':390,'height':844})
+        page.goto(base+'majors/'+slug+'/')
+        page.locator('[data-show="0"]').click()
+        with page.expect_download() as dl:
+            page.click('#png')
+        png=dl.value.path().read_bytes()
+        image={'name':'pass.png','mimeType':'image/png','buffer':png}
+        page.set_input_files('#file',image)
+        page.wait_for_function("document.querySelector('#notice').textContent.includes('Demo A')")
+        page.set_input_files('#file',image)
+        page.get_by_text('Already checked in',exact=False).wait_for()
+        page.reload()
+        page.wait_for_selector('#records .entry')
+        assert 'Demo A · '+('Checked in' if slug=='eventgate' else 'On time') in page.inner_text('#records')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        if slug=='eventgate':
+            assert 'Waitlist' in page.inner_text('#records')
+            page.once('dialog',lambda d:d.accept())
+            page.locator('[data-remove="1"]').click()
+            assert 'Demo C · Pending' in page.inner_text('#records')
+        else:
+            page.once('dialog',lambda d:d.accept())
+            page.click('#close')
+            page.check('#reuse')
+            page.fill('#title','Second session')
+            page.click('#create button')
+            page.set_input_files('#file',image)
+            page.get_by_text('different session',exact=False).wait_for()
+            assert '1/1 present' in page.inner_text('#summary')
+        with page.expect_download() as csv:
+            page.click('#export')
+        assert 'Demo A' in csv.value.path().read_text()
+        page.goto(base+'?catalog=27#majors')
+        with page.expect_download() as dl:
+            page.locator(f'a[href="majors/{slug}.zip"]').click()
+        with ZipFile(dl.value.path()) as z:
+            assert z.testzip() is None
+            for lib in ('jsQR.js','qrgen.js','qr-licenses.txt','test.mjs'):
+                assert any(n.endswith('/'+lib) for n in z.namelist())
+        print('Passed',slug,flush=True)
     for slug in ('paircode','noterelay','pairchat','filepass','lockbox','keydesk'):
         page.set_viewport_size({'width':390,'height':844})
         url=base+'majors/'+slug+'/'
@@ -127,7 +168,7 @@ with sync_playwright() as p:
                     trigger.click()
                 assert restored.value.path().read_bytes()==data
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-        page.goto(base+'?catalog=26#majors')
+        page.goto(base+'?catalog=27#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:
@@ -208,7 +249,7 @@ with sync_playwright() as p:
     assert b'A_OPUS' not in silent.value.path().read_bytes()
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-    page.goto(base+'?catalog=26#majors')
+    page.goto(base+'?catalog=27#majors')
     with page.expect_download() as kit:
         page.locator('a[href="majors/studio.zip"]').click()
     with ZipFile(kit.value.path()) as z:
@@ -279,7 +320,7 @@ with sync_playwright() as p:
         with page.expect_download() as data:
             page.click('#export')
         assert data.value.path().stat().st_size>30
-        page.goto(base+'?catalog=26#majors')
+        page.goto(base+'?catalog=27#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:
@@ -398,7 +439,7 @@ with sync_playwright() as p:
                 page.get_by_text('#3 · Booked').wait_for()
         finally:
             page.context.set_offline(False)
-        page.goto(base+'?catalog=26#majors')
+        page.goto(base+'?catalog=27#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:
@@ -563,7 +604,7 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.set_viewport_size({'width':1300,'height':850})
-        page.goto(base+'?catalog=26#majors')
+        page.goto(base+'?catalog=27#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:

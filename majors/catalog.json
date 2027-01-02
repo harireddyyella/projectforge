@@ -1,4 +1,6 @@
 [
+  ["eventgate","EventGate","Campus event check-in","Register guests, manage a waitlist and scan QR passes at the door.","Event capacity"],
+  ["classscan","ClassScan","QR classroom attendance","Create a roster, mark late arrivals and compare attendance across sessions.","Attendance history"],
   ["servicehub","Service Hub","Local service marketplace","Compare providers, book a time slot, complete the job and rate service.","Service bookings"],
   ["internhub","Intern Hub","Internship marketplace","Post opportunities, compare skill overlap and manage internship offers.","Applicant matching"],
   ["vendorhub","Vendor Hub","Multi-vendor marketplace","Compare listings, build a cart and split orders by seller at checkout.","Stock and fulfilment"],

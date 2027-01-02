@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ClassScan · QR classroom attendance</title><link rel="stylesheet" href="../base.css">
+<style>body{--accent:#176253}section,form{margin-bottom:14px}summary,button{cursor:pointer}button{margin:5px 6px 5px 0}#card{text-align:center;background:#f4f6fb;padding:14px;border-radius:12px}canvas,video{display:block;margin:auto;width:min(100%,310px)}[hidden]{display:none!important}aside,.layout>*{min-width:0}*{overflow-wrap:anywhere}#error{color:#a11}#notice{color:#175d45}input,select{max-width:100%}#reuse{display:inline;width:auto}</style>
+<script defer src="../qrgen.js"></script><script defer src="../jsQR.js"></script></head>
+<body><header><a href="../../#roadmap">← ProjectForge</a><strong>ClassScan · Attendance history</strong></header>
+<main><h1>QR classroom attendance</h1><p>Create a roster, mark late arrivals and compare attendance across sessions. Use aliases and keep this organizer browser for all check-ins. Codes can be copied and do not prove identity.</p>
+<div class="layout"><aside>
+<form id="create"><h2>New class</h2>
+<label>Name<input id="title" maxlength="50" required></label><label>Late after (minutes)<input type="number" id="limit" min="0" max="600" value="10" required></label>
+<label><input type="checkbox" id="reuse"> Copy selected roster with fresh codes</label>
+<button class="primary">Start session</button></form>
+<section><label>Current session<select id="list"></select></label><p id="info"></p><button id="close">Close session</button><button id="export">Export all · CSV</button></section>
+<form id="entry"><label>One unique alias per line<textarea id="names" rows="3" required></textarea></label><button>Add to roster</button></form>
+<section><h2>Closed classes</h2><div id="summary"></div></section></aside>
+<div id="panel"><div id="metrics"></div>
+<section><p role="status" id="notice"></p><p role="alert" id="error"></p><div id="scanner"><h2>Check in</h2><p>Choose Show QR on a roster entry. Save its PNG to test, or scan the code displayed on a second device.</p>
+<button id="camera" class="primary">Start camera</button><button hidden id="stop">Stop</button><video muted playsinline hidden id="preview"></video>
+<label>Upload QR image<input type="file" id="file" accept="image/*"></label></div>
+<div hidden id="card"><strong id="person"></strong><canvas id="qr"></canvas><a id="png" download>Download QR PNG</a></div>
+<h2>Roster</h2><div id="records"></div></section></div></div>
+<details><summary>Student lab</summary><p>Close a session and start another with the same roster. Check that the prior QR fails. Compare the attendance percentages after closing both sessions.</p><p>Only use for practice. Closing permanently freezes this session in this browser. Export before clearing site data.</p></details></main><script type="module" src="app.mjs"></script></body></html>

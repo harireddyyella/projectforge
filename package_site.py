@@ -27,6 +27,8 @@ for project,*metadata in json.loads(registry.read_text()):
     files=['base.css','shared.mjs']
     if (root/'sw.js').is_file():
         files.append('desk.mjs')
+    if project in ('classscan','eventgate'):
+        files+=['jsQR.js','qrgen.js','qr-licenses.txt']
     if project=='studio':
         files+=['ai.mjs','model.mjs']
     if project in ('pest','sentiment'):
