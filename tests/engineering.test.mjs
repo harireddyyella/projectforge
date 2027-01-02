@@ -25,3 +25,6 @@ import '../majors/studio/test.mjs';
 
 import '../majors/expenses/test.mjs';
 import '../majors/grants/test.mjs';
+
+import '../majors/irrigation/test.mjs';
+import '../majors/harvest/test.mjs';

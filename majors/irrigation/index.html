@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AquaShift · IoT simulation</title><link rel="stylesheet" href="../base.css"></head>
+<body style="--accent:#16584e"><header><a href="../../#roadmap">← ProjectForge</a><strong>AquaShift · IoT simulation</strong></header>
+<main><h1>Smart irrigation planner</h1><p>Schedule irrigation across zones with limited water and pump time. This simulator uses fictional sensor readings and a uniform root layer. It does not control real valves or model runoff, evaporation or soil type.</p>
+<div class="layout planner"><form id="inputs"><h2>Pump settings</h2><label>Tank volume (L)<input type="number" required id="tank" name="tank" min="0" max="10000000" step="any"></label>
+<label>Flow (L/min)<input type="number" required id="flow" name="flow" min="0.1" max="5000" step="any"></label>
+<label>Trigger (%)<input type="number" required id="start" name="start" min="1" max="99" step="any"></label>
+<label>Target (%)<input type="number" required id="target" name="target" min="2" max="100" step="any"></label>
+<label>Pump limit (min)<input type="number" required id="minutes" name="minutes" min="0" max="1440" step="any"></label>
+<label>Effective rain (mm)<input type="number" required id="rain" name="rain" min="0" max="500" step="any"></label>
+<p class="note">Only zones below the trigger after rain receive water. The driest goes first. Move the time slider to follow the plan.</p><button class="primary">Run analysis</button><button type="button" id="sample">Load sample</button>
+<p role="status" id="notice"></p><p role="alert" id="error"></p>
+<label>Zone, area (m²), moisture (%), root depth (mm), efficiency (%)<textarea id="data" name="data" rows="9" required></textarea></label>
+<label>Import CSV without a header<input id="file" type="file" accept=".txt,.csv"></label><p class="note">Use plain comma-separated values. Successful runs save inputs in this browser.</p></form>
+<section id="report" aria-label="Results"></section></div>
+<details><summary>How it works</summary><p>Compute the moisture increase as 100 × rain / depth in percentage points, capped at saturation. For eligible zones multiply the remaining target fraction by depth and area, then divide by efficiency as a fraction. One mm over one square metre equals one litre. Allocate in ascending moisture order until the tank or runtime runs out. Derive valve durations from litres divided by flow.</p></details>
+<details><summary>Final-year assignment</summary><p>Compare 0 and 10 mm of rain. Record which zones lose priority and how many litres remain unmet. Change the scheduler to share water proportionally and compare the smallest allocation.</p><a href="../irrigation.zip">Download source and tests</a></details></main><script type="module" src="app.mjs"></script></body></html>

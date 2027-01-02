@@ -14,15 +14,15 @@ else:
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome')
     page=browser.new_page()
-    page.goto(base+'?catalog=18#majors')
+    page.goto(base+'?catalog=19#majors')
     page.wait_for_selector('.major-grid article')
-    assert page.locator('.major-grid article').count()>=28
+    assert page.locator('.major-grid article').count()>=30
     count=page.locator('.major-grid article').count()
     page.click('main a[href="#roadmap"]')
     page.wait_for_selector('.request')
     assert page.locator('.request').count()==100
-    assert page.locator('.request a[download]').count()>=18
-    for number,slug in [(50,'expenses'),(57,'grants'),(100,'query'),(77,'signins'),(43,'lost'),(49,'canteen'),(52,'grocery')]:
+    assert page.locator('.request a[download]').count()>=20
+    for number,slug in [(81,'irrigation'),(94,'harvest'),(50,'expenses'),(57,'grants'),(100,'query'),(77,'signins'),(43,'lost'),(49,'canteen'),(52,'grocery')]:
         row=page.locator('.request').nth(number-1)
         assert row.locator('a[download]').get_attribute('href')==f'majors/{slug}.zip'
     page.check('#onlyLive')
@@ -117,7 +117,7 @@ with sync_playwright() as p:
     assert b'A_OPUS' not in silent.value.path().read_bytes()
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-    page.goto(base+'?catalog=18#majors')
+    page.goto(base+'?catalog=19#majors')
     with page.expect_download() as kit:
         page.locator('a[href="majors/studio.zip"]').click()
     with ZipFile(kit.value.path()) as z:
@@ -236,7 +236,7 @@ with sync_playwright() as p:
                 page.get_by_text('#3 · Booked').wait_for()
         finally:
             page.context.set_offline(False)
-        page.goto(base+'?catalog=18#majors')
+        page.goto(base+'?catalog=19#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:
@@ -246,6 +246,8 @@ with sync_playwright() as p:
         print('Passed offline workflow',slug,flush=True)
     page.set_viewport_size({'width':1280,'height':800})
     for slug,field,value,expected in [
+        ('irrigation','tank','500','500 L available'),
+        ('harvest','rain','3000','Outside training range'),
         ('query','query','Top 2 by marks','LIMIT 2'),
         ('signins','threshold','4','Missed 1'),
         ('sales','horizon','6','6 weeks'),
@@ -266,6 +268,12 @@ with sync_playwright() as p:
         ('energy','rate','0','₹0')]:
         page.goto(base+'majors/'+slug+'/')
         page.wait_for_selector('#export')
+        if slug=='irrigation':
+            page.locator('#elapsed').press('Home')
+            assert '3200 L remaining' in page.inner_text('#progress')
+        if slug=='harvest':
+            page.locator('#tree > summary').click()
+            assert page.locator('#report tr').count()==7
         if slug=='query':
             import sqlite3
             with page.expect_download() as script:
@@ -366,7 +374,7 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.set_viewport_size({'width':1300,'height':850})
-        page.goto(base+'?catalog=18#majors')
+        page.goto(base+'?catalog=19#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:

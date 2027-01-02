@@ -1,4 +1,6 @@
 [
+  ["irrigation","AquaShift","IoT simulation","Schedule irrigation across zones with limited water and pump time.","Water balance"],
+  ["harvest","YieldTree","Agricultural data science","Predict crop yield and compare a regression tree with a simple baseline.","Regression trees"],
   ["expenses","PocketLedger","Student finance","Set monthly category limits, record income and expenses, compare months and audit corrections.","Monthly expense manager"],
   ["grants","GrantTrack","Student services","Compare a profile with scholarship criteria, check deadline gaps and track application documents.","Scholarship finder"],
   ["studio","Cutroom","AI video editing","Generate illustrated clips from prompts, search scenes and edit video. Realistic generation needs the local Gemini companion.","Vision and language"],
