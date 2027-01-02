@@ -14,15 +14,15 @@ else:
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome')
     page=browser.new_page()
-    page.goto(base+'?catalog=22#majors')
+    page.goto(base+'?catalog=23#majors')
     page.wait_for_selector('.major-grid article')
-    assert page.locator('.major-grid article').count()>=39
+    assert page.locator('.major-grid article').count()>=45
     count=page.locator('.major-grid article').count()
     page.click('main a[href="#roadmap"]')
     page.wait_for_selector('.request')
     assert page.locator('.request').count()==100
-    assert page.locator('.request a[download]').count()>=29
-    for number,slug in [(21,'drives'),(22,'mentors'),(24,'lessons'),(27,'parking'),(30,'hostel'),(51,'fitness'),(14,'scores'),(97,'mix'),(58,'collection'),(81,'irrigation'),(94,'harvest'),(50,'expenses'),(57,'grants'),(100,'query'),(77,'signins'),(43,'lost'),(49,'canteen'),(52,'grocery')]:
+    assert page.locator('.request a[download]').count()>=35
+    for number,slug in [(23,'paircode'),(32,'noterelay'),(38,'pairchat'),(64,'filepass'),(65,'lockbox'),(67,'keydesk'),(21,'drives'),(22,'mentors'),(24,'lessons'),(27,'parking'),(30,'hostel'),(51,'fitness'),(14,'scores'),(97,'mix'),(58,'collection'),(81,'irrigation'),(94,'harvest'),(50,'expenses'),(57,'grants'),(100,'query'),(77,'signins'),(43,'lost'),(49,'canteen'),(52,'grocery')]:
         row=page.locator('.request').nth(number-1)
         assert row.locator('a[download]').get_attribute('href')==f'majors/{slug}.zip'
     page.check('#onlyLive')
@@ -42,6 +42,97 @@ with sync_playwright() as p:
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.click('main a[href="#majors"]')
     page.wait_for_selector('.major-grid article')
+    page.set_viewport_size({'width':1280,'height':800})
+    for slug in ('paircode','noterelay','pairchat','filepass','lockbox','keydesk'):
+        page.set_viewport_size({'width':390,'height':844})
+        url=base+'majors/'+slug+'/'
+        page.goto(url)
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        if slug in ('paircode','noterelay','pairchat'):
+            guest=browser.new_page()
+            guest.goto(url)
+            page.click('#offer')
+            page.wait_for_function("document.querySelector('#outgoing').value.length>0")
+            guest.fill('#incoming',page.input_value('#outgoing'))
+            guest.click('#join')
+            guest.wait_for_function("document.querySelector('#outgoing').value.length>0")
+            page.fill('#incoming',guest.input_value('#outgoing'))
+            page.click('#finish')
+            for peer in (guest,page):
+                peer.wait_for_function("document.querySelector('#status').textContent==='Connected'",timeout=18000)
+            if slug=='paircode':
+                page.fill('#source','let test = 42')
+                page.click('#pass')
+                guest.wait_for_function("!document.querySelector('#source').readOnly")
+                assert guest.input_value('#source')=='let test = 42'
+                guest.fill('#source','let test = 77')
+                page.wait_for_function("document.querySelector('#source').value==='let test = 77'")
+            else:
+                if slug=='noterelay':
+                    page.fill('#title','Algorithms')
+                page.fill('#body','Study at 4')
+                page.click('#send')
+                guest.get_by_text('Study at 4',exact=True).wait_for()
+                if slug=='pairchat':
+                    page.get_by_text('Delivered',exact=False).wait_for()
+                    guest.fill('#body','Confirmed')
+                    guest.click('#send')
+                    page.get_by_text('Confirmed',exact=True).wait_for()
+                else:
+                    with guest.expect_download() as note:
+                        guest.locator('#records button').click()
+                    assert 'Study at 4' in note.value.path().read_text()
+            guest.close()
+        else:
+            phrase='temporary sample phrase'
+            page.fill('#pass',phrase)
+            page.fill('#confirm',phrase)
+            if slug=='keydesk':
+                page.click('#unlock')
+                page.fill('#site','Example')
+                page.fill('#user','Student')
+                page.click('#generate')
+                secret=page.input_value('#secret')
+                page.click('#add')
+                page.locator('#records .entry').wait_for()
+                page.click('#lock')
+                page.fill('#pass',phrase+'wrong')
+                page.click('#unlock')
+                page.get_by_text('Could not open',exact=False).wait_for()
+                page.fill('#pass',phrase)
+                page.click('#unlock')
+                page.get_by_text('Reveal',exact=True).click()
+                assert len(secret)==24 and page.inner_text('#records code')==secret
+            else:
+                data=b'ProjectForge sample bytes\x00\xff'
+                page.set_input_files('#source',{'name':'test.bin','mimeType':'application/octet-stream','buffer':data})
+                if slug=='filepass':
+                    with page.expect_download() as encrypted:
+                        page.click('#seal')
+                    page.reload()
+                    page.locator('#outside details summary').click()
+                    page.set_input_files('#package',encrypted.value.path())
+                    trigger=page.locator('#restore')
+                else:
+                    page.fill('#alias','Demo')
+                    page.click('#seal')
+                    page.locator('#records .entry').wait_for()
+                    page.reload()
+                    trigger=page.get_by_text('Retrieve',exact=True)
+                page.fill('#pass',phrase+'wrong')
+                trigger.click()
+                page.get_by_text('Could not open',exact=False).wait_for()
+                page.fill('#pass',phrase)
+                with page.expect_download() as restored:
+                    trigger.click()
+                assert restored.value.path().read_bytes()==data
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.goto(base+'?catalog=23#majors')
+        with page.expect_download() as dl:
+            page.locator(f'a[href="majors/{slug}.zip"]').click()
+        with ZipFile(dl.value.path()) as z:
+            assert z.testzip() is None and any(n.endswith('/test.mjs') for n in z.namelist())
+        print('Passed',slug,flush=True)
     page.set_viewport_size({'width':1280,'height':800})
     page.goto(base+'majors/studio/?create=2')
     page.select_option('#mode','real')
@@ -117,7 +208,7 @@ with sync_playwright() as p:
     assert b'A_OPUS' not in silent.value.path().read_bytes()
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-    page.goto(base+'?catalog=22#majors')
+    page.goto(base+'?catalog=23#majors')
     with page.expect_download() as kit:
         page.locator('a[href="majors/studio.zip"]').click()
     with ZipFile(kit.value.path()) as z:
@@ -179,7 +270,7 @@ with sync_playwright() as p:
         with page.expect_download() as data:
             page.click('#export')
         assert data.value.path().stat().st_size>30
-        page.goto(base+'?catalog=22#majors')
+        page.goto(base+'?catalog=23#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:
@@ -298,7 +389,7 @@ with sync_playwright() as p:
                 page.get_by_text('#3 · Booked').wait_for()
         finally:
             page.context.set_offline(False)
-        page.goto(base+'?catalog=22#majors')
+        page.goto(base+'?catalog=23#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:
@@ -445,7 +536,7 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.set_viewport_size({'width':1300,'height':850})
-        page.goto(base+'?catalog=22#majors')
+        page.goto(base+'?catalog=23#majors')
         with page.expect_download() as dl:
             page.locator(f'a[href="majors/{slug}.zip"]').click()
         with ZipFile(dl.value.path()) as z:

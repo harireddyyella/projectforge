@@ -1,4 +1,10 @@
 [
+  ["paircode","PairCode","Collaborative editor","Edit code live with a partner, pass editing control and save a source file.","WebRTC · single writer"],
+  ["noterelay","Note Relay","Peer note sharing","Send study notes directly, search received cards and download Markdown.","WebRTC · study cards"],
+  ["pairchat","PairChat","Real-time chat","Exchange messages with a classmate, track receipts and export a transcript.","WebRTC · messaging"],
+  ["filepass","FilePass","Encrypted file sharing","Encrypt a file, transfer the package yourself and decrypt it in another browser.","AES-GCM · portable files"],
+  ["lockbox","Lockbox","Encrypted file locker","Keep encrypted files locally and require a passphrase for every retrieval.","Per-file access"],
+  ["keydesk","KeyDesk","Password vault","Generate practice passwords and manage an encrypted collection with automatic locking.","Encrypted local records"],
   ["drives","Placement Desk","Campus placements","Create drives, check branch and CGPA eligibility and track practice applications.","Eligibility rules"],
   ["mentors","Mentor Map","Alumni mentorship","Build an alumni directory, match skills and manage mentorship requests.","Skill matching"],
   ["lessons","Revision Lab","E-learning and quizzes","Write mini lessons, test your knowledge and retry missed questions.","Retrieval practice"],
